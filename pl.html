@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylvia's Villa · Imerovigli, Santorini</title>
+<meta name="description" content="Prywatna willa cykladzka w Imerovigli na Santorini. Podgrzewane jacuzzi z widokiem na wschód słońca nad Morzem Egejskim, 1 sypialnia, 2 łazienki, dla 4 osób. Ocena 4.95 od 107 gości.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FBF8F3; --sand:#F1E9DC; --sand-2:#E6D9C4;
+  --aegean:#173A63; --aegean-2:#0F2A4A; --sea:#2F6FA8; --sky:#DCE8F3;
+  --ochre:#C98A2E; --ochre-2:#B47622; --terracotta:#B9603A;
+  --stone:#2A2622; --stone-2:#5C544C; --line:rgba(42,38,34,.12);
+  --radius:22px; --shadow:0 20px 60px -20px rgba(15,42,74,.35);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--stone);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--sea)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.4vw,72px)}
+h2 em,h1 em{font-style:italic;color:var(--ochre)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--stone-2);max-width:60ch}
+section{padding:clamp(80px,11vw,150px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;font-family:var(--sans)}
+.btn-primary{background:var(--ochre);color:#fff;box-shadow:0 10px 30px -8px rgba(201,138,46,.7)}
+.btn-primary:hover{background:var(--ochre-2);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+.btn-dark{background:var(--aegean);color:#fff}
+.btn-dark:hover{background:var(--aegean-2);transform:translateY(-2px)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-size:28px;color:#fff;text-decoration:none;font-weight:500;letter-spacing:.01em}
+.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.8;margin-top:-2px}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;opacity:.9}
+.nav ul a:hover{opacity:1}
+.nav .btn{padding:12px 22px;gap:0}
+.nav.solid{background:rgba(251,248,243,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.nav.solid .logo,.nav.solid ul a{color:var(--aegean)}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:600px){.logo{font-size:23px}.logo small{letter-spacing:.2em;white-space:nowrap}.nav .btn{padding:10px 16px;font-size:13px;white-space:nowrap}.nav .btn .long{display:none}.hero::after{background:linear-gradient(180deg,rgba(15,42,74,.5) 0%,rgba(15,42,74,.15) 30%,rgba(10,25,45,.6) 55%,rgba(10,25,45,.92) 100%)}.hero-cta .btn{flex:1 1 100%;justify-content:center}}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;display:flex;align-items:flex-end;padding:0 0 clamp(40px,7vw,90px)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.8s ease}
+.hero-bg img.on{opacity:1;animation:kb 12s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,74,.45) 0%,rgba(15,42,74,0) 30%,rgba(15,42,74,.1) 55%,rgba(10,25,45,.82) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font-size:13px;font-weight:600}
+.chip .star{color:#FFD27A}
+.hero h1{font-size:clamp(54px,10vw,150px);font-weight:400;max-width:17ch}
+.hero h1 em{color:#FFD9A0}
+.hero p{font-size:clamp(17px,1.8vw,22px);max-width:46ch;margin:22px 0 34px;opacity:.92;font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.scroll-hint{position:absolute;right:clamp(16px,4vw,48px);bottom:40px;z-index:2;writing-mode:vertical-rl;font-size:11px;letter-spacing:.35em;text-transform:uppercase;opacity:.8;display:flex;align-items:center;gap:14px}
+.scroll-hint::after{content:"";width:1px;height:70px;background:linear-gradient(#fff,transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.scroll-hint{display:none}}
+
+/* QUICK FACTS */
+.facts{background:var(--aegean);color:#fff;padding:0}
+.facts .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.fact{padding:30px 18px;border-right:1px solid rgba(255,255,255,.12);text-align:center}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-family:var(--serif);font-size:40px;font-weight:500;line-height:1}
+.fact span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+@media(max-width:800px){.facts .wrap{grid-template-columns:repeat(2,1fr)}.fact{border-bottom:1px solid rgba(255,255,255,.12)}.fact:last-child{grid-column:1/-1}}
+
+/* INTRO */
+.intro .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.intro-imgs{position:relative;aspect-ratio:4/5}
+.intro-imgs img{position:absolute;border-radius:var(--radius);object-fit:cover;box-shadow:var(--shadow)}
+.intro-imgs .a{inset:0 22% 18% 0;width:78%;height:82%}
+.intro-imgs .b{right:0;bottom:0;width:52%;height:48%;border:8px solid var(--white)}
+.intro h2{margin:16px 0 26px}
+.intro .lead+.lead{margin-top:16px}
+.sign{margin-top:34px;display:flex;align-items:center;gap:16px;font-size:14px;color:var(--stone-2)}
+.sign .av{width:52px;height:52px;border-radius:50%;background:var(--aegean);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:24px}
+@media(max-width:900px){.intro .wrap{grid-template-columns:1fr}.intro-imgs{aspect-ratio:1/1}}
+
+/* HIGHLIGHTS */
+.hl{background:var(--sand)}
+.hl-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.hl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hl-card{background:var(--white);border-radius:var(--radius);overflow:hidden;transition:transform .4s,box-shadow .4s}
+.hl-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.hl-card img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform 1s}
+.hl-card:hover img{transform:scale(1.06)}
+.hl-card div{padding:24px}
+.hl-card h3{font-size:28px;margin-bottom:8px;color:var(--aegean)}
+.hl-card p{font-size:15px;color:var(--stone-2)}
+@media(max-width:1000px){.hl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hl-grid{grid-template-columns:1fr}}
+
+/* PARALLAX QUOTE */
+.para{position:relative;min-height:90vh;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;padding:120px 0}
+.para img{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover;will-change:transform}
+.para::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,25,45,.25),rgba(10,25,45,.7))}
+.para .wrap{position:relative;z-index:2}
+.para h2{font-size:clamp(40px,6.5vw,96px);font-weight:400;max-width:16ch;margin:18px auto 0}
+.para .eyebrow{color:#FFD9A0}
+
+/* DAY TIMELINE */
+.day-head{text-align:center;max-width:760px;margin:0 auto 70px}
+.day-head h2{margin:14px 0 18px}
+.day-head .lead{margin-inline:auto}
+.moment{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;margin-bottom:clamp(60px,8vw,110px)}
+.moment:nth-child(even) .m-img{order:2}
+.m-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:5/4;box-shadow:var(--shadow)}
+.m-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.moment:hover .m-img img{transform:scale(1.05)}
+.m-time{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--ochre)}
+.moment h3{font-size:clamp(34px,4vw,54px);margin:6px 0 16px;color:var(--aegean)}
+.moment p{color:var(--stone-2);max-width:46ch}
+@media(max-width:800px){.moment{grid-template-columns:1fr}.moment:nth-child(even) .m-img{order:0}}
+
+/* SPACES */
+.spaces{background:var(--aegean-2);color:#fff}
+.spaces .eyebrow{color:#9CC3EA}
+.spaces .lead{color:rgba(255,255,255,.75)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 34px}
+.tab{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:11px 20px;border-radius:999px;font:600 14px var(--sans);cursor:pointer;transition:.3s}
+.tab.on,.tab:hover{background:#fff;color:var(--aegean-2)}
+.space{display:none;grid-template-columns:1.4fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.space.on{display:grid;animation:fadeup .7s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.space-imgs{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(320px,44vw,540px)}
+.space-imgs img{width:100%;height:100%;object-fit:cover;border-radius:16px;cursor:zoom-in}
+.space-imgs img:first-child{grid-row:1/3}
+.space h3{font-size:clamp(34px,3.6vw,50px);margin-bottom:16px}
+.space p{color:rgba(255,255,255,.78);margin-bottom:20px}
+.ticks{list-style:none;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.ticks li::before{content:"";flex:0 0 18px;height:18px;margin-top:4px;border-radius:50%;background:var(--ochre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+@media(max-width:900px){.space.on{grid-template-columns:1fr}}
+
+/* AMENITIES */
+.am-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+.am{background:var(--white);padding:28px 24px;display:flex;gap:16px;align-items:flex-start}
+.am svg{flex:0 0 30px;width:30px;height:30px;stroke:var(--sea);fill:none;stroke-width:1.5}
+.am b{display:block;font-weight:600;font-size:15px}
+.am span{font-size:13px;color:var(--stone-2)}
+@media(max-width:1000px){.am-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.am-grid{grid-template-columns:1fr}}
+
+/* GALLERY */
+.gal{background:var(--sand)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 30px}
+.filter{background:var(--white);border:1px solid var(--line);color:var(--stone);padding:10px 18px;border-radius:999px;font:600 14px var(--sans);cursor:pointer;transition:.25s}
+.filter.on,.filter:hover{background:var(--aegean);color:#fff;border-color:var(--aegean)}
+.filter i{font-style:normal;opacity:.55;margin-left:4px}
+.masonry{columns:4 260px;column-gap:14px}
+.masonry figure{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--sand-2)}
+.masonry img{width:100%;transition:transform .8s,filter .5s}
+.masonry figure:hover img{transform:scale(1.05)}
+.masonry figure.hide,.masonry figure.more{display:none}
+.more-wrap{text-align:center;margin-top:30px}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,18,32,.96);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:54px;height:54px;border-radius:50%;font-size:24px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
+.lb .cnt{position:absolute;bottom:22px;color:#fff;font-size:13px;letter-spacing:.2em;opacity:.7}
+
+/* REVIEWS */
+.rev .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,100px)}
+.score{font-family:var(--serif);font-size:clamp(110px,14vw,190px);line-height:.85;color:var(--aegean)}
+.score small{font-size:.3em;color:var(--stone-2)}
+.gf{display:inline-flex;align-items:center;gap:10px;margin:18px 0 30px;padding:10px 18px;border-radius:999px;background:var(--sand);font-weight:600;font-size:14px}
+.bars{display:grid;gap:14px;margin-top:10px}
+.bar{display:grid;grid-template-columns:130px 1fr 36px;gap:14px;align-items:center;font-size:14px}
+.bar .t{height:6px;border-radius:6px;background:var(--sand-2);overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--aegean));width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.bar b{text-align:right}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tagc{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff;transition:.3s}
+.tagc:hover{border-color:var(--sea);transform:translateY(-3px)}
+.tagc .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ochre)}
+.tagc h4{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:8px 0 8px;color:var(--aegean)}
+.tagc p{font-size:15px;color:var(--stone-2);line-height:1.5}
+.src{font-size:12px;color:var(--stone-2);margin-top:20px;opacity:.8}
+@media(max-width:900px){.rev .wrap{grid-template-columns:1fr}.tags{grid-template-columns:1fr}}
+
+/* EXTRAS */
+.extras{background:linear-gradient(180deg,var(--white),var(--sky))}
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.ex{position:relative;border-radius:var(--radius);overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end;padding:32px}
+.ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.ex:hover img{transform:scale(1.07)}
+.ex::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,25,45,.88))}
+.ex div{position:relative;z-index:2}
+.ex h3{font-size:36px;margin-bottom:8px}
+.ex p{font-size:15px;opacity:.9}
+@media(max-width:900px){.ex-grid{grid-template-columns:1fr}.ex{min-height:360px}}
+
+/* LOCATION */
+.loc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.route{position:relative;margin-top:40px;padding-left:34px}
+.route::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--sea) 0 6px,transparent 6px 12px)}
+.stop{position:relative;padding:0 0 26px}
+.stop::before{content:"";position:absolute;left:-31px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--white);border:3px solid var(--sea)}
+.stop.home::before{background:var(--ochre);border-color:var(--ochre);box-shadow:0 0 0 6px rgba(201,138,46,.2)}
+.stop b{display:block;font-size:17px}
+.stop span{font-size:14px;color:var(--stone-2)}
+.map{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#2F6FA8,#173A63);aspect-ratio:4/5;box-shadow:var(--shadow)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pulse{animation:pulse 2.4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@media(max-width:900px){.loc .wrap{grid-template-columns:1fr}}
+
+/* HOST */
+.host{background:var(--aegean);color:#fff}
+.host .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(30px,5vw,70px);align-items:center}
+.host .av{width:150px;height:150px;border-radius:50%;background:var(--ochre);display:grid;place-items:center;font-family:var(--serif);font-size:72px;position:relative}
+.host .av::after{content:"★ Superhost";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:#fff;color:var(--aegean);font:700 11px var(--sans);letter-spacing:.1em;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.host h2{font-size:clamp(36px,4.4vw,58px);margin-bottom:12px}
+.host p{opacity:.8;max-width:52ch}
+.hstats{display:grid;grid-template-columns:repeat(2,auto);gap:22px 40px}
+.hstats b{display:block;font-family:var(--serif);font-size:40px;line-height:1}
+.hstats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+@media(max-width:900px){.host .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}}
+
+/* BOOK */
+.book{position:relative;color:#fff;overflow:hidden}
+.book>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,25,45,.88),rgba(10,25,45,.55));z-index:1}
+.book .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.book h2 em{color:#FFD9A0}
+.perks{list-style:none;margin-top:30px;display:grid;gap:14px}
+.perks li{display:flex;gap:14px;align-items:center}
+.perks li span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:0 0 34px}
+form.card{background:var(--white);color:var(--stone);border-radius:26px;padding:clamp(24px,3vw,40px);box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
+form.card h3{font-size:34px;color:var(--aegean);margin-bottom:6px}
+form.card .sub{font-size:14px;color:var(--stone-2);margin-bottom:24px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--stone-2);margin-bottom:6px}
+input,select,textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:500 15px var(--sans);background:#fff;color:var(--stone)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sea);outline-offset:1px}
+form.card .btn{width:100%;justify-content:center;margin-top:8px}
+.note{font-size:12px;color:var(--stone-2);text-align:center;margin-top:12px}
+.or{display:flex;gap:10px;margin-top:12px}
+.or a{flex:1;justify-content:center;padding:13px;font-size:14px;border:1px solid var(--line);color:var(--aegean);background:#fff}
+.or a:hover{border-color:var(--aegean)}
+.ok{display:none;text-align:center;padding:30px 0}
+@media(max-width:900px){.book .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq .wrap{max-width:900px}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);color:var(--aegean)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:30px;line-height:1;transition:transform .3s;color:var(--ochre)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--stone-2);max-width:70ch}
+
+/* FOOTER */
+footer{background:var(--stone);color:rgba(255,255,255,.7);padding:70px 0 120px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
+
+/* STICKY BAR */
+.sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;background:rgba(15,42,74,.94);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 10px 10px 26px;display:flex;align-items:center;gap:22px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1);width:max-content;max-width:calc(100% - 32px)}
+.sticky.on{transform:translate(-50%,0)}
+.sticky .s1{font-size:13px;line-height:1.3}
+.sticky .s1 b{font-family:var(--serif);font-size:20px;font-weight:500;display:block}
+.sticky .btn{padding:13px 22px}
+@media(max-width:520px){.sticky .s1 span{display:none}.sticky{gap:14px;padding-left:20px}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.hero{padding-top:120px;height:auto;min-height:max(640px,100svh)}
+@media(min-width:701px){.hero h1{font-size:min(10vw,13vh,140px)}.hero .badge-row{margin-bottom:14px}.hero p{margin:16px 0 22px}}
+
+.nav{top:30px}
+</style>
+</head>
+<body>
+<div style="position:fixed;top:0;left:0;right:0;z-index:70;background:#C98A2E;color:#fff;font:600 12px Manrope,sans-serif;text-align:center;padding:6px 12px;letter-spacing:.04em">Podgląd projektu · to nie jest oficjalna strona rezerwacji</div>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Sylvia's Villa<small>Imerovigli · Santorini</small></a>
+    <ul>
+      <li><a href="#villa">Willa</a></li>
+      <li><a href="#day">Twój dzień</a></li>
+      <li><a href="#gallery">Galeria</a></li>
+      <li><a href="#reviews">Opinie</a></li>
+      <li><a href="#location">Lokalizacja</a></li>
+    </ul>
+    <a href="#book" class="btn btn-primary">Rezerwuj<span class="long">&nbsp;pobyt</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg">
+    <img src="img/p03.jpg" alt="Prywatne podgrzewane jacuzzi z widokiem na Morze Egejskie" class="on">
+    <img src="img/p44.jpg" alt="Zacieniony taras ze stołem i widokiem na morze">
+    <img src="img/p49.jpg" alt="Leżaki na kamiennym tarasie nad morzem">
+    <img src="img/p15.jpg" alt="Stół śniadaniowy na tarasie z widokiem na morze">
+  </div>
+  <div class="wrap">
+    <div class="badge-row rv">
+      <span class="chip"><span class="star">★</span> 4.95 · 107 opinii</span>
+      <span class="chip">Ulubieniec gości</span>
+      <span class="chip">Superhost · 6 lat</span>
+    </div>
+    <h1 class="rv d1">Obudź się o <em>egejskim</em> wschodzie słońca</h1>
+    <p class="rv d2">Prywatna willa cykladzka w Imerovigli: podgrzewane jacuzzi, taras z widokiem na morze i spokojna strona Santorini. Dla 2 do 4 gości.</p>
+    <div class="hero-cta rv d3">
+      <a href="#book" class="btn btn-primary">Sprawdź terminy →</a>
+      <a href="#gallery" class="btn btn-ghost">Zobacz 51 zdjęć</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Przewiń</div>
+</header>
+
+<section class="facts">
+  <div class="wrap">
+    <div class="fact"><b>4</b><span>Gości</span></div>
+    <div class="fact"><b>1</b><span>Sypialnia · łoże queen</span></div>
+    <div class="fact"><b>2</b><span>Łazienki</span></div>
+    <div class="fact"><b>600 m</b><span>Do plaży</span></div>
+    <div class="fact"><b>24/7</b><span>Ciepłe jacuzzi</span></div>
+  </div>
+</section>
+
+<section class="intro" id="villa">
+  <div class="wrap">
+    <div class="intro-imgs rv">
+      <img class="a" src="img/m/p05.jpg" alt="Zadaszony taras z widokiem na morze" loading="lazy">
+      <img class="b" src="img/m/p29.jpg" alt="Niebieskie cykladzkie drzwi z widokiem na morze" loading="lazy">
+    </div>
+    <div>
+      <span class="eyebrow rv">Witamy u Sylvii</span>
+      <h2 class="rv d1">Twój kawałek <em>Santorini</em>, z dala od tłumów</h2>
+      <p class="lead rv d2">Sylvia's Villa leży po spokojnej, wschodniej stronie Imerovigli, wioski nazywanej przez gości balkonem Santorini. Białe ściany, wulkaniczny kamień i granatowe okiennice. Z tarasu widać Morze Egejskie i stare wiatraki wyspy.</p>
+      <p class="lead rv d2">Poranki zaczynają się w ciepłym jacuzzi, gdy słońce wschodzi nad morzem. Dzień należy do Ciebie: na plażę jest krótki spacer, do Firy i Oia krótka jazda.</p>
+      <div class="sign rv d3"><div class="av">F</div><div><b style="color:var(--stone)">Fotios, Twój gospodarz</b><br>Superhost · odpisuje w ciągu godziny</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="hl">
+  <div class="wrap">
+    <div class="hl-head">
+      <div><span class="eyebrow rv">Za co goście ją kochają</span><h2 class="rv d1">Cztery powody, by <em>przyjechać</em></h2></div>
+      <p class="lead rv d2" style="max-width:420px">Goście wracają do nich w opiniach raz po raz.</p>
+    </div>
+    <div class="hl-grid">
+      <article class="hl-card rv"><img src="img/m/p47.jpg" alt="Prywatne ciepłe jacuzzi" loading="lazy"><div><h3>Prywatne ciepłe jacuzzi</h3><p>Czynne cały rok, dzień i noc, z widokiem na morze i wschód słońca. Tylko dla Ciebie.</p></div></article>
+      <article class="hl-card rv d1"><img src="img/m/p45.jpg" alt="Panorama morza z tarasu" loading="lazy"><div><h3>Panorama morza</h3><p>Zacieniony taras nad Morzem Egejskim, na długie śniadania i spokojne wieczory.</p></div></article>
+      <article class="hl-card rv d2"><img src="img/m/p14.jpg" alt="Kamienny łuk z widokiem na morze" loading="lazy"><div><h3>Cicho, a wszędzie blisko</h3><p>Spokojna strona Imerovigli, między Firą a Oia. Plaża 600 m, darmowy prywatny parking.</p></div></article>
+      <article class="hl-card rv d3"><img src="img/m/p43.jpg" alt="Greckie śniadanie na tarasie" loading="lazy"><div><h3>Grecka gościnność</h3><p>Osobiste powitanie, lokalne wskazówki i szybkie odpowiedzi. Pisze o tym 99 gości.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="para">
+  <img src="img/p01.jpg" alt="Łuk z wulkanicznego kamienia o świcie" data-parallax>
+  <div class="wrap">
+    <span class="eyebrow rv">Wschód słońca z tarasu</span>
+    <h2 class="rv d1">„Widok na morze <em style="color:#FFD9A0">zapiera dech</em>”</h2>
+    <p class="rv d2" style="margin-top:22px;opacity:.85">Wspomina o tym 65 gości</p>
+  </div>
+</section>
+
+<section id="day">
+  <div class="wrap">
+    <div class="day-head">
+      <span class="eyebrow rv">Dzień w Sylvia's</span>
+      <h2 class="rv d1">Wyobraź sobie swój <em>pobyt</em></h2>
+      <p class="lead rv d2">Od pierwszego światła nad morzem po kieliszek wina pod gwiazdami.</p>
+    </div>
+    <div class="moments">
+      <div class="moment">
+        <div class="m-img rv"><img src="img/m/p03.jpg" alt="Jacuzzi z morzem w tle" loading="lazy"></div>
+        <div class="rv d1"><span class="m-time">7:00, wschód słońca</span><h3>Kawa w jacuzzi</h3><p>Willa patrzy na wschód, więc słońce wstaje prosto nad morzem przed Tobą. Zrób Nespresso, wejdź do ciepłej wody i patrz, jak niebo robi się złote.</p></div>
+      </div>
+      <div class="moment">
+        <div class="m-img rv"><img src="img/m/p43.jpg" alt="Śniadanie na tarasie" loading="lazy"><!-- --></div>
+        <div class="rv d1"><span class="m-time">9:30, śniadanie</span><h3>Śniadanie na tarasie</h3><p>Poproś o śniadanie z dostawą do willi albo przygotuj je w w pełni wyposażonej kuchni. Zjedz w cieniu, z morzem przed oczami.</p></div>
+      </div>
+      <div class="moment">
+        <div class="m-img rv"><img src="img/m/p49.jpg" alt="Leżaki na tarasie" loading="lazy"></div>
+        <div class="rv d1"><span class="m-time">Południe, zwiedzanie</span><h3>Plaże, wioski, łodzie</h3><p>Plaża jest około 600 m stąd. Parking przy willi jest darmowy, a autem dojedziesz do Firy, Oia, winnic i wulkanicznych plaż. Fotios chętnie zdradzi swoje ulubione miejsca.</p></div>
+      </div>
+      <div class="moment">
+        <div class="m-img rv"><img src="img/m/p42.jpg" alt="Kącik wypoczynkowy na tarasie" loading="lazy"></div>
+        <div class="rv d1"><span class="m-time">Wieczór, zwolnij</span><h3>Wino, wiatr i gwiazdy</h3><p>Wróć na spokojną stronę wyspy. Usiądź w kąciku wypoczynkowym, otwórz butelkę Assyrtiko z Santorini, a dzień zakończ w ciepłym jacuzzi pod gwiazdami.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spaces">
+  <div class="wrap">
+    <span class="eyebrow rv">W środku willi</span>
+    <h2 class="rv d1">Każde miejsce <em>przemyślane</em></h2>
+    <p class="lead rv d2" style="margin-top:18px">Dla par, rodzin i małych grup. Wszystko na jednym poziomie, z osobnym wejściem.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-t="0">Taras i jacuzzi</button>
+      <button class="tab" data-t="1">Sypialnia</button>
+      <button class="tab" data-t="2">Salon</button>
+      <button class="tab" data-t="3">Kuchnia</button>
+      <button class="tab" data-t="4">Łazienki</button>
+    </div>
+    <div class="space on">
+      <div class="space-imgs"><img src="img/m/p44.jpg" alt="Stół na tarasie"><img src="img/m/p48.jpg" alt="Jacuzzi"><img src="img/m/p46.jpg" alt="Leżaki"></div>
+      <div><h3>Taras i jacuzzi</h3><p>Większość pobytu spędza się na zewnątrz, dlatego tam dbamy o wszystko najbardziej.</p>
+        <ul class="ticks"><li>Prywatne ciepłe jacuzzi, 24/7 przez cały rok</li><li>Zacieniony taras jadalny z widokiem na morze</li><li>Leżaki i kąciki wypoczynkowe</li><li>Jadalnia i meble na zewnątrz</li></ul></div>
+    </div>
+    <div class="space">
+      <div class="space-imgs"><img src="img/m/p17.jpg" alt="Sypialnia"><img src="img/m/p20.jpg" alt="Detal sypialni"><img src="img/m/p19.jpg" alt="Sypialnia"></div>
+      <div><h3>Główna sypialnia</h3><p>Spokojny, jasny pokój z miękką pościelą i niebieskimi okiennicami na taras.</p>
+        <ul class="ticks"><li>Wygodne łoże queen-size</li><li>Własna łazienka</li><li>Klimatyzacja i ogrzewanie</li><li>Dodatkowe poduszki, koce i sejf</li></ul></div>
+    </div>
+    <div class="space">
+      <div class="space-imgs"><img src="img/m/p34.jpg" alt="Salon"><img src="img/m/p32.jpg" alt="Sofa"><img src="img/m/p25.jpg" alt="Świece"></div>
+      <div><h3>Salon</h3><p>Jasny, przestronny pokój. Dwie rozkładane sofy dla dwóch kolejnych osób.</p>
+        <ul class="ticks"><li>Dwie sofy do spania dla 3. i 4. osoby</li><li>Osobna łazienka</li><li>Stół, książki i szybkie Wi-Fi</li><li>Wyjście prosto na taras</li></ul></div>
+    </div>
+    <div class="space">
+      <div class="space-imgs"><img src="img/m/p38.jpg" alt="Kuchnia"><img src="img/m/p35.jpg" alt="Detal kuchni"><img src="img/m/p36.jpg" alt="Półki w kuchni"></div>
+      <div><h3>Kuchnia</h3><p>Wyposażona na wszystko: od szybkiego espresso po długą grecką kolację.</p>
+        <ul class="ticks"><li>Kuchenka, piekarnik, lodówka i czajnik</li><li>Ekspres Nespresso i kawa</li><li>Naczynia, sztućce i kieliszki</li><li>Pralka i suszarka na pranie</li></ul></div>
+    </div>
+    <div class="space">
+      <div class="space-imgs"><img src="img/m/p28.jpg" alt="Łazienka"><img src="img/m/p27.jpg" alt="Prysznic"><img src="img/m/p31.jpg" alt="Umywalka"></div>
+      <div><h3>Dwie łazienki</h3><p>Miękkie cykladzkie łuki, prysznice bez brodzika i łagodne światło. Jedna łazienka przy sypialni, druga przy salonie.</p>
+        <ul class="ticks"><li>Łazienka przy sypialni</li><li>Druga łazienka przy salonie</li><li>Suszarka, szampon, żel pod prysznic</li><li>Świeże ręczniki i pościel, sprzątanie</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="amen">
+  <div class="wrap">
+    <span class="eyebrow rv">Udogodnienia</span>
+    <h2 class="rv d1">Wszystko <em>w cenie</em></h2>
+    <div class="am-grid rv d2">
+      <div class="am"><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v5a3 3 0 003 3h8a3 3 0 003-3v-5M8 12V6a2 2 0 014 0"/></svg><div><b>Ciepłe jacuzzi</b><span>Prywatne, cały rok, 24 h</span></div></div>
+      <div class="am"><svg viewBox="0 0 24 24"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></svg><div><b>Blisko plaży</b><span>Około 600 m</span></div></div>
+      <div class="am"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><b>Darmowy parking</b><span>Prywatny, na miejscu</span></div></div>
+      <div class="am"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1"/></svg><div><b>Wi-Fi</b><span>W całej willi</span></div></div>
+      <div class="am"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18"/></svg><div><b>Klimatyzacja</b><span>Oraz ogrzewanie</span></div></div>
+      <div class="am"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/></svg><div><b>Pralka</b><span>Żelazko i suszarka</span></div></div>
+      <div class="am"><svg viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11M9 21v-6h6v6"/></svg><div><b>Osobne wejście</b><span>Jeden poziom, bez schodów</span></div></div>
+      <div class="am"><svg viewBox="0 0 24 24"><path d="M6 3h12l-1 7a5 5 0 01-10 0zM12 15v6M8 21h8"/></svg><div><b>Nespresso i kieliszki</b><span>Pełna kuchnia</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow rv">Galeria</span>
+    <h2 class="rv d1">Zobacz <em>wszystko</em></h2>
+    <div class="filters" id="filters"></div>
+    <div class="masonry" id="masonry"></div>
+    <div class="more-wrap"><button class="btn btn-dark" id="moreBtn">Pokaż wszystkie 51 zdjęć</button></div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Opinie gości</span>
+      <div class="score rv d1">4.95<small> / 5</small></div>
+      <div class="gf rv d2">🏆 Ulubieniec gości, jeden z najbardziej lubianych domów na Airbnb</div>
+      <div class="bars" id="bars">
+        <div class="bar"><span>Czystość</span><div class="t"><i data-w="100"></i></div><b>5.0</b></div>
+        <div class="bar"><span>Zgodność</span><div class="t"><i data-w="100"></i></div><b>5.0</b></div>
+        <div class="bar"><span>Zameldowanie</span><div class="t"><i data-w="100"></i></div><b>5.0</b></div>
+        <div class="bar"><span>Kontakt</span><div class="t"><i data-w="100"></i></div><b>5.0</b></div>
+        <div class="bar"><span>Lokalizacja</span><div class="t"><i data-w="96"></i></div><b>4.8</b></div>
+        <div class="bar"><span>Cena i jakość</span><div class="t"><i data-w="96"></i></div><b>4.8</b></div>
+      </div>
+      <p class="src">Na podstawie 107 zweryfikowanych opinii z Airbnb · 95% z pięcioma gwiazdkami</p>
+    </div>
+    <div>
+      <h2 class="rv" style="margin-bottom:30px">O czym goście <em>piszą</em> najczęściej</h2>
+      <div class="tags">
+        <div class="tagc rv"><div class="n">99</div><h4>Gościnność</h4><p>Ciepłe powitanie, miłe drobiazgi i świetne polecenia.</p></div>
+        <div class="tagc rv d1"><div class="n">65</div><h4>Widok</h4><p>Zapierający dech widok na morze i piękne wschody słońca z tarasu i jacuzzi.</p></div>
+        <div class="tagc rv d2"><div class="n">50</div><h4>Lokalizacja</h4><p>Idealna, cicha i centralna, między Firą a Oia.</p></div>
+        <div class="tagc rv d3"><div class="n">34</div><h4>Jacuzzi</h4><p>Świetna ciepła woda i piękne widoki.</p></div>
+      </div>
+      <p class="src">Streszczenia opinii z Airbnb. Liczba pokazuje, w ilu opiniach pojawia się temat.</p>
+    </div>
+  </div>
+</section>
+
+<section class="extras">
+  <div class="wrap">
+    <span class="eyebrow rv">Niezapomniany pobyt</span>
+    <h2 class="rv d1">Atrakcje <em>dla Ciebie</em></h2>
+    <p class="lead rv d2" style="margin-top:18px">Zapytaj przy rezerwacji. Fotios wszystko zorganizuje. Zależnie od dostępności.</p>
+    <div class="ex-grid">
+      <article class="ex rv"><img src="img/m/p15.jpg" alt="Stół śniadaniowy" loading="lazy"><div><h3>Śniadanie z dostawą</h3><p>Świeże greckie śniadanie prosto na taras.</p></div></article>
+      <article class="ex rv d1"><img src="img/m/p50.jpg" alt="Jacuzzi wieczorem" loading="lazy"><div><h3>Zaręczyny i podróż poślubna</h3><p>Urodziny, rocznice, niespodzianka albo to ważne pytanie. Pomożemy stworzyć nastrój.</p></div></article>
+      <article class="ex rv d2"><img src="img/m/p12.jpg" alt="Misa owoców na tarasie" loading="lazy"><div><h3>Lekcja greckiej kuchni</h3><p>Prywatna lekcja prawdziwej greckiej kuchni, w willi.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Lokalizacja</span>
+      <h2 class="rv d1">Po spokojnej stronie <em>Imerovigli</em></h2>
+      <p class="lead rv d2" style="margin-top:18px">Blisko do całej wyspy, a tak cicho, że słychać morze. Polecamy wynająć auto, parking przy willi jest darmowy.</p>
+      <div class="route rv d3">
+        <div class="stop home"><b>Sylvia's Villa</b><span>Wschodnie Imerovigli</span></div>
+        <div class="stop"><b>Plaża</b><span>Około 600 m</span></div>
+        <div class="stop"><b>Lotnisko Santorini</b><span>Około 15 minut autem</span></div>
+        <div class="stop"><b>Port Athinios</b><span>Około 25 minut autem</span></div>
+        <div class="stop"><b>Fira i Oia</b><span>Restauracje, zachody słońca, rejsy</span></div>
+      </div>
+    </div>
+    <div class="map rv d1" aria-label="Uproszczona mapa Santorini">
+      <svg viewBox="0 0 400 500">
+        <defs><pattern id="w" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 q4-4 8 0 t8 0" stroke="rgba(255,255,255,.08)" fill="none"/></pattern></defs>
+        <rect width="400" height="500" fill="url(#w)"/>
+        <path d="M150 40 C210 30 270 60 285 110 C300 160 275 200 290 250 C305 300 300 360 270 410 C245 450 200 470 175 455 C190 420 215 380 212 330 C210 280 190 250 196 210 C200 170 180 140 160 120 C140 100 118 70 150 40Z" fill="#F3EBDD" stroke="#fff" stroke-width="2"/>
+        <path d="M110 110 C95 140 100 190 128 215 C138 195 122 160 128 125Z" fill="#F3EBDD" opacity=".85"/>
+        <g font-family="Manrope,sans-serif" font-size="12" fill="#2A2622" font-weight="600">
+          <circle cx="170" cy="62" r="5" fill="#173A63"/><text x="182" y="66">Oia</text>
+          <circle cx="210" cy="240" r="5" fill="#173A63"/><text x="222" y="252">Fira</text>
+          <circle cx="262" cy="270" r="5" fill="#173A63"/><text x="214" y="290">Lotnisko</text>
+          <circle cx="214" cy="335" r="5" fill="#173A63"/><text x="204" y="339" text-anchor="end" fill="#fff">Port Athinios</text>
+          <circle cx="222" cy="205" r="9" fill="#C98A2E" class="pulse"/>
+          <circle cx="222" cy="205" r="7" fill="#C98A2E" stroke="#fff" stroke-width="2"/>
+          <text x="236" y="200" fill="#B47622" font-size="13" font-weight="700">Sylvia's Villa</text>
+          <text x="236" y="215" font-size="10" fill="#5C544C">Imerovigli</text>
+        </g>
+        <text x="70" y="290" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="rgba(255,255,255,.7)">Kaldera</text>
+        <text x="300" y="150" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="rgba(255,255,255,.7)">M. Egejskie</text>
+        <text x="20" y="480" font-size="10" fill="rgba(255,255,255,.55)" font-family="Manrope,sans-serif">Mapa poglądowa · dokładny adres po rezerwacji</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="host">
+  <div class="wrap">
+    <div class="av rv">F</div>
+    <div class="rv d1">
+      <span class="eyebrow" style="color:#9CC3EA">Twój gospodarz</span>
+      <h2>Gości Cię Fotios</h2>
+      <p>Od sześciu lat przyjmuje gości na Santorini. Wita osobiście, pomaga zaplanować dni i szybko odpisuje. Mówi po angielsku i grecku.</p>
+    </div>
+    <div class="hstats rv d2">
+      <div><b>273</b><span>Opinie</span></div>
+      <div><b>4.95</b><span>Ocena</span></div>
+      <div><b>100%</b><span>Odpowiada</span></div>
+      <div><b>&lt; 1 h</b><span>Czas odpowiedzi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <img src="img/p45.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv" style="color:#FFD9A0">Rezerwuj bezpośrednio</span>
+      <h2 class="rv d1">Twój wschód słońca na <em>Santorini</em> czeka</h2>
+      <p class="rv d2" style="margin-top:18px;opacity:.85;max-width:44ch">Wyślij terminy, a Fotios potwierdzi dostępność i najlepszą cenę, zwykle w ciągu godziny.</p>
+      <ul class="perks rv d3">
+        <li><span>✓</span>Najlepsza cena przy rezerwacji bezpośredniej</li>
+        <li><span>✓</span>Osobiste powitanie i lokalne wskazówki</li>
+        <li><span>✓</span>Pomoc z autem, łodzią i świętowaniem</li>
+        <li><span>✓</span>Darmowy prywatny parking</li>
+      </ul>
+    </div>
+    <form class="card rv d1" id="form">
+      <div id="formBody">
+        <h3>Sprawdź dostępność</h3>
+        <p class="sub">Podgląd: formularz to makieta i niczego jeszcze nie wysyła.</p>
+        <div class="row"><div><label for="ci">Przyjazd</label><input type="date" id="ci" required></div><div><label for="co">Wyjazd</label><input type="date" id="co" required></div></div>
+        <div class="row"><div><label for="g">Goście</label><select id="g"><option>2 dorosłych</option><option>1 dorosły</option><option>3 osoby</option><option>4 osoby</option></select></div><div><label for="oc">Okazja</label><select id="oc"><option>Wakacje</option><option>Podróż poślubna</option><option>Rocznica</option><option>Zaręczyny</option><option>Urodziny</option></select></div></div>
+        <div class="row"><div><label for="n">Imię</label><input id="n" required placeholder="Twoje imię"></div><div><label for="e">E-mail</label><input type="email" id="e" required placeholder="ty@email.com"></div></div>
+        <button class="btn btn-primary" type="submit">Wyślij zapytanie →</button>
+        <p class="note" id="nights">Odpowiedź zwykle w ciągu godziny</p>
+        <div class="or"><a class="btn" href="https://wa.me/306909112806" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.airbnb.co.uk/rooms/45336428" target="_blank" rel="noopener">Rezerwuj na Airbnb</a></div>
+      </div>
+      <div class="ok" id="ok"><h3>Dziękujemy! ☀️</h3><p class="sub" style="margin-top:10px">Fotios wkrótce odpisze z dostępnością i najlepszą ceną.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <span class="eyebrow rv">Warto wiedzieć</span>
+    <h2 class="rv d1" style="margin-bottom:30px">Częste <em>pytania</em></h2>
+    <details><summary>Ile osób może nocować?</summary><p>Do 4 osób. W sypialni łoże queen, w salonie dwie sofy do spania, a każdy pokój ma własną łazienkę.</p></details>
+    <details><summary>Czy jacuzzi naprawdę jest ciepłe cały rok?</summary><p>Tak. Prywatne jacuzzi jest podgrzewane i czynne całą dobę przez cały rok.</p></details>
+    <details><summary>Czy potrzebne jest auto?</summary><p>Polecamy. Tak najłatwiej zwiedzać plaże, wioski i restauracje. Przy willi jest darmowy prywatny parking. Lotnisko jest około 15 minut stąd, port około 25.</p></details>
+    <details><summary>Czy willa jest dla dzieci?</summary><p>Starsze dzieci są mile widziane. Willa nie jest odpowiednia dla dzieci poniżej 2 lat. Łóżeczko jest dostępne na życzenie, dlatego napisz do nas przed rezerwacją.</p></details>
+    <details><summary>Czy pomożecie zorganizować zaręczyny lub inną okazję?</summary><p>Oczywiście. Urodziny, rocznice, niespodzianki poślubne i zaręczyny. Powiedz przy rezerwacji, pomożemy.</p></details>
+    <details><summary>Zasady domu?</summary><p>Bez zwierząt, bez palenia (także e-papierosów), bez imprez. Bagaż można zostawić przed zameldowaniem lub po wymeldowaniu.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a href="#top" class="logo" style="font-size:32px">Sylvia's Villa</a><p style="margin-top:12px;max-width:36ch">Prywatna willa cykladzka z ciepłym jacuzzi w Imerovigli na Santorini.</p></div>
+    <div><h4>Kontakt</h4><p><a href="https://wa.me/306909112806">WhatsApp</a><br><a href="#book">Zapytanie o rezerwację</a></p></div>
+    <div><h4>Zobacz</h4><p><a href="#villa">Willa</a><br><a href="#gallery">Galeria</a><br><a href="#reviews">Opinie</a><br><a href="#location">Lokalizacja</a></p></div>
+    <div class="legal"><span>Imerovigli, 847 00 Santorini, Greece</span><span>Nr rejestracji 00002053066</span></div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><div class="s1"><b>Sylvia's Villa</b><span>★ 4.95 · ciepłe jacuzzi · widok na morze</span></div><a href="#book" class="btn btn-primary">Sprawdź terminy</a></div>
+
+<div class="lb" id="lb"><button class="x" aria-label="Zamknij">×</button><button class="pv" aria-label="Poprzednie">‹</button><img id="lbImg" alt=""><button class="nx" aria-label="Następne">›</button><div class="cnt" id="lbCnt"></div></div>
+
+<script>
+(function(){
+  // Photo catalogue: [file number, category]
+  const cats={jac:'Jacuzzi',ter:'Taras i widoki',bed:'Sypialnia',liv:'Salon i kuchnia',bath:'Łazienki'};
+  const map={jac:[3,2,4,39,47,48,50,51],ter:[44,45,43,15,14,1,5,6,8,12,49,46,37,42,41,10,9,13,11,7],bed:[17,16,18,19,20,21],liv:[34,33,32,24,29,25,26,38,35,36],bath:[28,27,30,31,22,23,40]};
+  const order=['ter','jac','bed','liv','bath'];
+  const photos=[];
+  // interleave so "All" looks rich from the top
+  const pools=order.map(k=>map[k].map(n=>({n,k})));
+  let added=true;while(added){added=false;pools.forEach(p=>{if(p.length){photos.push(p.shift());added=true}})}
+  const pad=n=>String(n).padStart(2,'0');
+  const mas=document.getElementById('masonry');
+  photos.forEach((p,i)=>{const f=document.createElement('figure');f.dataset.k=p.k;f.dataset.i=i;if(i>=12)f.classList.add('more');f.innerHTML=`<img src="img/m/p${pad(p.n)}.jpg" alt="${cats[p.k]}" loading="lazy">`;mas.appendChild(f)});
+  const fil=document.getElementById('filters');
+  const total=photos.length;
+  const mk=(k,label,c)=>{const b=document.createElement('button');b.className='filter'+(k==='all'?' on':'');b.dataset.k=k;b.innerHTML=`${label}<i>${c}</i>`;fil.appendChild(b)};
+  mk('all','Wszystkie',total);order.forEach(k=>mk(k,cats[k],map[k].length));
+  const moreBtn=document.getElementById('moreBtn');const expand=()=>{mas.querySelectorAll('.more').forEach(f=>f.classList.remove('more'));moreBtn.parentElement.style.display='none'};moreBtn.onclick=expand;
+  document.querySelector('.hero-cta .btn-ghost').addEventListener('click',expand);
+  fil.addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;expand();fil.querySelectorAll('.filter').forEach(x=>x.classList.toggle('on',x===b));mas.querySelectorAll('figure').forEach(f=>f.classList.toggle('hide',b.dataset.k!=='all'&&f.dataset.k!==b.dataset.k))});
+
+  // Lightbox (gallery + space images)
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCnt=document.getElementById('lbCnt');
+  let list=[],idx=0;
+  const show=()=>{lbImg.src=list[idx];lbCnt.textContent=(idx+1)+' / '+list.length};
+  const open=(srcs,i)=>{list=srcs;idx=i;show();lb.classList.add('on');document.body.style.overflow='hidden'};
+  const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+  mas.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const vis=[...mas.querySelectorAll('figure:not(.hide)')];open(vis.map(v=>v.querySelector('img').src.replace('/m/','/')),vis.indexOf(f))});
+  document.querySelectorAll('.space-imgs').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const imgs=[...g.querySelectorAll('img')];open(imgs.map(v=>v.src.replace('/m/','/')),imgs.indexOf(e.target))}));
+  lb.querySelector('.x').onclick=close;
+  lb.querySelector('.nx').onclick=()=>{idx=(idx+1)%list.length;show()};
+  lb.querySelector('.pv').onclick=()=>{idx=(idx-1+list.length)%list.length;show()};
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')lb.querySelector('.nx').click();if(e.key==='ArrowLeft')lb.querySelector('.pv').click()});
+
+  // Tabs
+  const tabs=document.querySelectorAll('.tab'),spaces=document.querySelectorAll('.space');
+  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));spaces.forEach((s,i)=>s.classList.toggle('on',i==t.dataset.t))});
+
+  // Hero slideshow
+  const hs=[...document.querySelectorAll('#heroBg img')];let h=0;
+  setInterval(()=>{hs[h].classList.remove('on');h=(h+1)%hs.length;void hs[h].offsetWidth;hs[h].classList.add('on')},6500);
+
+  // Nav + sticky bar
+  const nav=document.getElementById('nav'),st=document.getElementById('sticky'),book=document.getElementById('book');
+  const onScroll=()=>{const y=scrollY;nav.classList.toggle('solid',y>60);const br=book.getBoundingClientRect();st.classList.toggle('on',y>innerHeight*.9&&(br.top>innerHeight||br.bottom<0));
+    document.querySelectorAll('[data-parallax]').forEach(img=>{const r=img.parentElement.getBoundingClientRect();const d=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));img.style.transform=`translateY(${d*-90}px)`})};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Reveal + bars
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');bo.disconnect()}}),{threshold:.3});
+  bo.observe(document.getElementById('bars'));
+
+  // Booking form (demo: no data is sent)
+  const ci=document.getElementById('ci'),co=document.getElementById('co'),nights=document.getElementById('nights');
+  const today=new Date().toISOString().slice(0,10);ci.min=today;co.min=today;
+  const upd=()=>{if(ci.value){co.min=ci.value}if(ci.value&&co.value){const n=Math.round((new Date(co.value)-new Date(ci.value))/864e5);nights.textContent=n>0?`Liczba nocy na Santorini: ${n} ☀️  Odpowiedź zwykle w ciągu godziny`:'Wyjazd musi być po przyjeździe'}};
+  ci.onchange=upd;co.onchange=upd;
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formBody').style.display='none';document.getElementById('ok').style.display='block'});
+})();
+</script>
+</body>
+</html>
