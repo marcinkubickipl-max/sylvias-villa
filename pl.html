@@ -297,6 +297,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 @media(min-width:701px){.hero h1{font-size:min(10vw,13vh,140px)}.hero .badge-row{margin-bottom:14px}.hero p{margin:16px 0 22px}}
 
 .nav{top:30px}
+.scenery-credit{position:absolute;left:8px;bottom:0;padding:6px 10px;background:var(--white);color:var(--aegean-2);border-radius:8px;font-size:12px}
+.hero-scenery-note{display:block;color:#fff;font-size:12px;margin:0 0 12px;text-shadow:0 1px 5px var(--aegean-2)}
+.moments.scenery-text-only{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.moments.scenery-text-only .moment{display:block;margin:0;background:var(--sand);padding:clamp(20px,4vw,36px);border-radius:var(--radius)}
+.space.on{display:block}.space.on>div{max-width:62ch}
+.para.scenery-text-only{min-height:0;background:var(--aegean)}
+.extras.scenery-text-only .ex{min-height:220px;background:var(--aegean-2)}.extras.scenery-text-only .ex::after{display:none}
+.book{background:var(--aegean-2)}
+.photo-open{background:none;border:0;padding:0;width:100%;display:block;cursor:zoom-in}
+.photo-open:focus-visible{outline:2px solid var(--aegean);outline-offset:-3px}
+@media(max-width:700px){.moments.scenery-text-only{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -317,12 +328,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-bg" id="heroBg">
-    <img src="img/p03.jpg" alt="Prywatne podgrzewane jacuzzi z widokiem na Morze Egejskie" class="on">
-    <img src="img/p44.jpg" alt="Zacieniony taras ze stołem i widokiem na morze">
-    <img src="img/p49.jpg" alt="Leżaki na kamiennym tarasie nad morzem">
-    <img src="img/p15.jpg" alt="Stół śniadaniowy na tarasie z widokiem na morze">
-  </div>
+  <div class="hero-bg" id="heroBg"><img class="on" src="img/p52.jpg" alt="Panorama wybrzeża Santorini" fetchpriority="high"><img class="" src="img/p57.jpg" alt="Kaldera Santorini" ></div>
   <div class="wrap">
     <div class="badge-row rv">
       <span class="chip"><span class="star">★</span> 4.95 · 107 opinii</span>
@@ -331,9 +337,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     </div>
     <h1 class="rv d1">Obudź się o <em>egejskim</em> wschodzie słońca</h1>
     <p class="rv d2">Prywatna willa cykladzka w Imerovigli: podgrzewane jacuzzi, taras z widokiem na morze i spokojna strona Santorini. Dla 2 do 4 gości.</p>
+    <span class="hero-scenery-note">Krajobrazy Santorini</span>
     <div class="hero-cta rv d3">
       <a href="#book" class="btn btn-primary">Sprawdź terminy →</a>
-      <a href="#gallery" class="btn btn-ghost">Zobacz 51 zdjęć</a>
+      <a href="#gallery" class="btn btn-ghost">Zobacz zdjęcia Santorini</a>
     </div>
   </div>
   <div class="scroll-hint">Przewiń</div>
@@ -351,10 +358,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 
 <section class="intro" id="villa">
   <div class="wrap">
-    <div class="intro-imgs rv">
-      <img class="a" src="img/m/p05.jpg" alt="Zadaszony taras z widokiem na morze" loading="lazy">
-      <img class="b" src="img/m/p29.jpg" alt="Niebieskie cykladzkie drzwi z widokiem na morze" loading="lazy">
-    </div>
+    <div class="intro-imgs rv"><img class="a" src="img/m/p55.jpg" alt="Niebieska kopuła nad kalderą" loading="lazy"><img class="b" src="img/m/p56.jpg" alt="Cykladzki wiatrak na Santorini" loading="lazy"><span class="scenery-credit">Krajobrazy Santorini</span></div>
     <div>
       <span class="eyebrow rv">Witamy u Sylvii</span>
       <h2 class="rv d1">Twój kawałek <em>Santorini</em>, z dala od tłumów</h2>
@@ -372,16 +376,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <p class="lead rv d2" style="max-width:420px">Goście wracają do nich w opiniach raz po raz.</p>
     </div>
     <div class="hl-grid">
-      <article class="hl-card rv"><img src="img/m/p47.jpg" alt="Prywatne ciepłe jacuzzi" loading="lazy"><div><h3>Prywatne ciepłe jacuzzi</h3><p>Czynne cały rok, dzień i noc, z widokiem na morze i wschód słońca. Tylko dla Ciebie.</p></div></article>
-      <article class="hl-card rv d1"><img src="img/m/p45.jpg" alt="Panorama morza z tarasu" loading="lazy"><div><h3>Panorama morza</h3><p>Zacieniony taras nad Morzem Egejskim, na długie śniadania i spokojne wieczory.</p></div></article>
-      <article class="hl-card rv d2"><img src="img/m/p14.jpg" alt="Kamienny łuk z widokiem na morze" loading="lazy"><div><h3>Cicho, a wszędzie blisko</h3><p>Spokojna strona Imerovigli, między Firą a Oia. Plaża 600 m, darmowy prywatny parking.</p></div></article>
-      <article class="hl-card rv d3"><img src="img/m/p43.jpg" alt="Greckie śniadanie na tarasie" loading="lazy"><div><h3>Grecka gościnność</h3><p>Osobiste powitanie, lokalne wskazówki i szybkie odpowiedzi. Pisze o tym 99 gości.</p></div></article>
+      <article class="hl-card rv"><div><h3>Prywatne ciepłe jacuzzi</h3><p>Czynne cały rok, dzień i noc, z widokiem na morze i wschód słońca. Tylko dla Ciebie.</p></div></article>
+      <article class="hl-card rv d1"><div><h3>Panorama morza</h3><p>Zacieniony taras nad Morzem Egejskim, na długie śniadania i spokojne wieczory.</p></div></article>
+      <article class="hl-card rv d2"><div><h3>Cicho, a wszędzie blisko</h3><p>Spokojna strona Imerovigli, między Firą a Oia. Plaża 600 m, darmowy prywatny parking.</p></div></article>
+      <article class="hl-card rv d3"><div><h3>Grecka gościnność</h3><p>Osobiste powitanie, lokalne wskazówki i szybkie odpowiedzi. Pisze o tym 99 gości.</p></div></article>
     </div>
   </div>
 </section>
 
-<section class="para">
-  <img src="img/p01.jpg" alt="Łuk z wulkanicznego kamienia o świcie" data-parallax>
+<section class="para scenery-text-only">
+  
   <div class="wrap">
     <span class="eyebrow rv">Wschód słońca z tarasu</span>
     <h2 class="rv d1">„Widok na morze <em style="color:#FFD9A0">zapiera dech</em>”</h2>
@@ -396,21 +400,21 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <h2 class="rv d1">Wyobraź sobie swój <em>pobyt</em></h2>
       <p class="lead rv d2">Od pierwszego światła nad morzem po kieliszek wina pod gwiazdami.</p>
     </div>
-    <div class="moments">
+    <div class="moments scenery-text-only">
       <div class="moment">
-        <div class="m-img rv"><img src="img/m/p03.jpg" alt="Jacuzzi z morzem w tle" loading="lazy"></div>
+        
         <div class="rv d1"><span class="m-time">7:00, wschód słońca</span><h3>Kawa w jacuzzi</h3><p>Willa patrzy na wschód, więc słońce wstaje prosto nad morzem przed Tobą. Zrób Nespresso, wejdź do ciepłej wody i patrz, jak niebo robi się złote.</p></div>
       </div>
       <div class="moment">
-        <div class="m-img rv"><img src="img/m/p43.jpg" alt="Śniadanie na tarasie" loading="lazy"><!-- --></div>
+        
         <div class="rv d1"><span class="m-time">9:30, śniadanie</span><h3>Śniadanie na tarasie</h3><p>Poproś o śniadanie z dostawą do willi albo przygotuj je w w pełni wyposażonej kuchni. Zjedz w cieniu, z morzem przed oczami.</p></div>
       </div>
       <div class="moment">
-        <div class="m-img rv"><img src="img/m/p49.jpg" alt="Leżaki na tarasie" loading="lazy"></div>
+        
         <div class="rv d1"><span class="m-time">Południe, zwiedzanie</span><h3>Plaże, wioski, łodzie</h3><p>Plaża jest około 600 m stąd. Parking przy willi jest darmowy, a autem dojedziesz do Firy, Oia, winnic i wulkanicznych plaż. Fotios chętnie zdradzi swoje ulubione miejsca.</p></div>
       </div>
       <div class="moment">
-        <div class="m-img rv"><img src="img/m/p42.jpg" alt="Kącik wypoczynkowy na tarasie" loading="lazy"></div>
+        
         <div class="rv d1"><span class="m-time">Wieczór, zwolnij</span><h3>Wino, wiatr i gwiazdy</h3><p>Wróć na spokojną stronę wyspy. Usiądź w kąciku wypoczynkowym, otwórz butelkę Assyrtiko z Santorini, a dzień zakończ w ciepłym jacuzzi pod gwiazdami.</p></div>
       </div>
     </div>
@@ -430,27 +434,27 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <button class="tab" data-t="4">Łazienki</button>
     </div>
     <div class="space on">
-      <div class="space-imgs"><img src="img/m/p44.jpg" alt="Stół na tarasie"><img src="img/m/p48.jpg" alt="Jacuzzi"><img src="img/m/p46.jpg" alt="Leżaki"></div>
+      
       <div><h3>Taras i jacuzzi</h3><p>Większość pobytu spędza się na zewnątrz, dlatego tam dbamy o wszystko najbardziej.</p>
         <ul class="ticks"><li>Prywatne ciepłe jacuzzi, 24/7 przez cały rok</li><li>Zacieniony taras jadalny z widokiem na morze</li><li>Leżaki i kąciki wypoczynkowe</li><li>Jadalnia i meble na zewnątrz</li></ul></div>
     </div>
     <div class="space">
-      <div class="space-imgs"><img src="img/m/p17.jpg" alt="Sypialnia"><img src="img/m/p20.jpg" alt="Detal sypialni"><img src="img/m/p19.jpg" alt="Sypialnia"></div>
+      
       <div><h3>Główna sypialnia</h3><p>Spokojny, jasny pokój z miękką pościelą i niebieskimi okiennicami na taras.</p>
         <ul class="ticks"><li>Wygodne łoże queen-size</li><li>Własna łazienka</li><li>Klimatyzacja i ogrzewanie</li><li>Dodatkowe poduszki, koce i sejf</li></ul></div>
     </div>
     <div class="space">
-      <div class="space-imgs"><img src="img/m/p34.jpg" alt="Salon"><img src="img/m/p32.jpg" alt="Sofa"><img src="img/m/p25.jpg" alt="Świece"></div>
+      
       <div><h3>Salon</h3><p>Jasny, przestronny pokój. Dwie rozkładane sofy dla dwóch kolejnych osób.</p>
         <ul class="ticks"><li>Dwie sofy do spania dla 3. i 4. osoby</li><li>Osobna łazienka</li><li>Stół, książki i szybkie Wi-Fi</li><li>Wyjście prosto na taras</li></ul></div>
     </div>
     <div class="space">
-      <div class="space-imgs"><img src="img/m/p38.jpg" alt="Kuchnia"><img src="img/m/p35.jpg" alt="Detal kuchni"><img src="img/m/p36.jpg" alt="Półki w kuchni"></div>
+      
       <div><h3>Kuchnia</h3><p>Wyposażona na wszystko: od szybkiego espresso po długą grecką kolację.</p>
         <ul class="ticks"><li>Kuchenka, piekarnik, lodówka i czajnik</li><li>Ekspres Nespresso i kawa</li><li>Naczynia, sztućce i kieliszki</li><li>Pralka i suszarka na pranie</li></ul></div>
     </div>
     <div class="space">
-      <div class="space-imgs"><img src="img/m/p28.jpg" alt="Łazienka"><img src="img/m/p27.jpg" alt="Prysznic"><img src="img/m/p31.jpg" alt="Umywalka"></div>
+      
       <div><h3>Dwie łazienki</h3><p>Miękkie cykladzkie łuki, prysznice bez brodzika i łagodne światło. Jedna łazienka przy sypialni, druga przy salonie.</p>
         <ul class="ticks"><li>Łazienka przy sypialni</li><li>Druga łazienka przy salonie</li><li>Suszarka, szampon, żel pod prysznic</li><li>Świeże ręczniki i pościel, sprzątanie</li></ul></div>
     </div>
@@ -478,9 +482,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   <div class="wrap">
     <span class="eyebrow rv">Galeria</span>
     <h2 class="rv d1">Zobacz <em>wszystko</em></h2>
-    <div class="filters" id="filters"></div>
+    <p class="lead">Krajobrazy Santorini</p>
     <div class="masonry" id="masonry"></div>
-    <div class="more-wrap"><button class="btn btn-dark" id="moreBtn">Pokaż wszystkie 51 zdjęć</button></div>
+    
   </div>
 </section>
 
@@ -513,15 +517,15 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   </div>
 </section>
 
-<section class="extras">
+<section class="extras scenery-text-only">
   <div class="wrap">
     <span class="eyebrow rv">Niezapomniany pobyt</span>
     <h2 class="rv d1">Atrakcje <em>dla Ciebie</em></h2>
     <p class="lead rv d2" style="margin-top:18px">Zapytaj przy rezerwacji. Fotios wszystko zorganizuje. Zależnie od dostępności.</p>
     <div class="ex-grid">
-      <article class="ex rv"><img src="img/m/p15.jpg" alt="Stół śniadaniowy" loading="lazy"><div><h3>Śniadanie z dostawą</h3><p>Świeże greckie śniadanie prosto na taras.</p></div></article>
-      <article class="ex rv d1"><img src="img/m/p50.jpg" alt="Jacuzzi wieczorem" loading="lazy"><div><h3>Zaręczyny i podróż poślubna</h3><p>Urodziny, rocznice, niespodzianka albo to ważne pytanie. Pomożemy stworzyć nastrój.</p></div></article>
-      <article class="ex rv d2"><img src="img/m/p12.jpg" alt="Misa owoców na tarasie" loading="lazy"><div><h3>Lekcja greckiej kuchni</h3><p>Prywatna lekcja prawdziwej greckiej kuchni, w willi.</p></div></article>
+      <article class="ex rv"><div><h3>Śniadanie z dostawą</h3><p>Świeże greckie śniadanie prosto na taras.</p></div></article>
+      <article class="ex rv d1"><div><h3>Zaręczyny i podróż poślubna</h3><p>Urodziny, rocznice, niespodzianka albo to ważne pytanie. Pomożemy stworzyć nastrój.</p></div></article>
+      <article class="ex rv d2"><div><h3>Lekcja greckiej kuchni</h3><p>Prywatna lekcja prawdziwej greckiej kuchni, w willi.</p></div></article>
     </div>
   </div>
 </section>
@@ -582,7 +586,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 </section>
 
 <section class="book" id="book">
-  <img src="img/p45.jpg" alt="" loading="lazy">
+  
   <div class="wrap">
     <div>
       <span class="eyebrow rv" style="color:#FFD9A0">Rezerwuj bezpośrednio</span>
@@ -639,29 +643,21 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 
 <script>
 (function(){
-  // Photo catalogue: [file number, category]
-  const cats={jac:'Jacuzzi',ter:'Taras i widoki',bed:'Sypialnia',liv:'Salon i kuchnia',bath:'Łazienki'};
-  const map={jac:[3,2,4,39,47,48,50,51],ter:[44,45,43,15,14,1,5,6,8,12,49,46,37,42,41,10,9,13,11,7],bed:[17,16,18,19,20,21],liv:[34,33,32,24,29,25,26,38,35,36],bath:[28,27,30,31,22,23,40]};
-  const order=['ter','jac','bed','liv','bath'];
-  const photos=[];
-  // interleave so "All" looks rich from the top
-  const pools=order.map(k=>map[k].map(n=>({n,k})));
-  let added=true;while(added){added=false;pools.forEach(p=>{if(p.length){photos.push(p.shift());added=true}})}
-  const pad=n=>String(n).padStart(2,'0');
+  // Santorini scenery from the WeTransfer photo set.
+  const scenery={"52":["Panorama wybrzeża Santorini"],"53":["Fale przy brzegu Santorini"],"54":["Biała zabudowa Santorini"],"55":["Niebieska kopuła nad kalderą"],"56":["Cykladzki wiatrak na Santorini"],"57":["Kaldera Santorini"]};
   const mas=document.getElementById('masonry');
-  photos.forEach((p,i)=>{const f=document.createElement('figure');f.dataset.k=p.k;f.dataset.i=i;if(i>=12)f.classList.add('more');f.innerHTML=`<img src="img/m/p${pad(p.n)}.jpg" alt="${cats[p.k]}" loading="lazy">`;mas.appendChild(f)});
-  const fil=document.getElementById('filters');
-  const total=photos.length;
-  const mk=(k,label,c)=>{const b=document.createElement('button');b.className='filter'+(k==='all'?' on':'');b.dataset.k=k;b.innerHTML=`${label}<i>${c}</i>`;fil.appendChild(b)};
-  mk('all','Wszystkie',total);order.forEach(k=>mk(k,cats[k],map[k].length));
-  const moreBtn=document.getElementById('moreBtn');const expand=()=>{mas.querySelectorAll('.more').forEach(f=>f.classList.remove('more'));moreBtn.parentElement.style.display='none'};moreBtn.onclick=expand;
-  document.querySelector('.hero-cta .btn-ghost').addEventListener('click',expand);
-  fil.addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;expand();fil.querySelectorAll('.filter').forEach(x=>x.classList.toggle('on',x===b));mas.querySelectorAll('figure').forEach(f=>f.classList.toggle('hide',b.dataset.k!=='all'&&f.dataset.k!==b.dataset.k))});
+  const photos=[55,54,57,52,56,53];
+  photos.forEach(n=>{
+    const f=document.createElement('figure');
+    const b=document.createElement('button');b.type='button';b.className='photo-open';
+    const img=new Image();img.src='img/m/p'+n+'.jpg';img.alt=scenery[n][0];img.dataset.photo=n;img.loading='lazy';
+    b.appendChild(img);f.appendChild(b);mas.appendChild(f);
+  });
 
   // Lightbox (gallery + space images)
   const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCnt=document.getElementById('lbCnt');
   let list=[],idx=0;
-  const show=()=>{lbImg.src=list[idx];lbCnt.textContent=(idx+1)+' / '+list.length};
+  const show=()=>{lbImg.src=list[idx];lbImg.alt=scenery[photos[idx]][0];lbCnt.textContent=(idx+1)+' / '+list.length};
   const open=(srcs,i)=>{list=srcs;idx=i;show();lb.classList.add('on');document.body.style.overflow='hidden'};
   const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
   mas.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const vis=[...mas.querySelectorAll('figure:not(.hide)')];open(vis.map(v=>v.querySelector('img').src.replace('/m/','/')),vis.indexOf(f))});
