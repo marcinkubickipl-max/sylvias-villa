@@ -329,6 +329,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   .hero-cta{gap:8px}
   .hero .hero-cta .btn{flex-basis:100%}
 }
+.hero-bg img{object-position:center 52%}@media(max-width:600px){.hero-bg img{object-position:58% center}}
 </style>
 </head>
 <body>
@@ -344,19 +345,19 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <li><a href="#reviews">Opinie</a></li>
       <li><a href="#location">Lokalizacja</a></li>
     </ul>
-    <a href="#book" class="btn btn-primary">Rezerwuj<span class="long">&nbsp;pobyt</span></a>
+    <a href="https://www.airbnb.com/rooms/45336428" class="btn btn-primary">Rezerwuj</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-bg" id="heroBg"><img class="on" src="img/p52.jpg" alt="Panorama wybrzeża Santorini" fetchpriority="high"></div>
+  <div class="hero-bg" id="heroBg"><img class="on" src="img/p55.jpg" alt="Biała zabudowa i niebieska kopuła nad kalderą Santorini" fetchpriority="high"></div>
   <div class="wrap">
     <span class="hero-location">Imerovigli, Santorini</span>
     <h1 class="hero-name">Sylvia’s Villa</h1>
     <p class="hero-intro">Spokojny wypoczynek po wschodniej stronie Santorini, między Firą a Oią.</p>
     <ul class="hero-practical"><li>Do 4 gości</li><li>Prywatne podgrzewane jacuzzi</li><li>Zacieniony taras z widokiem na Morze Egejskie</li></ul>
     <div class="hero-cta">
-      <a href="https://www.airbnb.co.uk/rooms/45336428" class="btn btn-primary">Sprawdź dostępność na Airbnb</a>
+      <a href="https://www.airbnb.com/rooms/45336428" class="btn btn-primary">Sprawdź dostępność na Airbnb</a>
       <a href="#book" class="btn btn-ghost">Informacje i kontakt</a>
     </div>
   </div>
@@ -381,7 +382,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <h2 class="rv d1">Twój kawałek <em>Santorini</em>, z dala od tłumów</h2>
       <p class="lead rv d2">Sylvia's Villa leży po spokojnej, wschodniej stronie Imerovigli, wioski nazywanej przez gości balkonem Santorini. Białe ściany, wulkaniczny kamień i granatowe okiennice. Z tarasu widać Morze Egejskie i stare wiatraki wyspy.</p>
       <p class="lead rv d2">Poranki zaczynają się w ciepłym jacuzzi, gdy słońce wschodzi nad morzem. Dzień należy do Ciebie: na plażę jest krótki spacer, do Firy i Oia krótka jazda.</p>
-      <div class="sign rv d3"><div class="av">F</div><div><b style="color:var(--stone)">Fotios, Twój gospodarz</b><br>Superhost · odpisuje w ciągu godziny</div></div>
+      <div class="sign rv d3"><div class="av">F</div><div><b style="color:var(--stone)">Fotios, Twój gospodarz</b><br>Superhost</div></div>
     </div>
   </div>
 </section>
@@ -598,39 +599,23 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <div class="hstats rv d2">
       <div><b>273</b><span>Opinie</span></div>
       <div><b>4.95</b><span>Ocena</span></div>
-      <div><b>100%</b><span>Odpowiada</span></div>
-      <div><b>&lt; 1 h</b><span>Czas odpowiedzi</span></div>
-    </div>
+                </div>
   </div>
 </section>
 
 <section class="book" id="book">
-  
   <div class="wrap">
     <div>
-      <span class="eyebrow rv" style="color:#FFD9A0">Rezerwuj bezpośrednio</span>
-      <h2 class="rv d1">Twój wschód słońca na <em>Santorini</em> czeka</h2>
-      <p class="rv d2" style="margin-top:18px;opacity:.85;max-width:44ch">Wyślij terminy, a Fotios potwierdzi dostępność i najlepszą cenę, zwykle w ciągu godziny.</p>
-      <ul class="perks rv d3">
-        <li><span>✓</span>Najlepsza cena przy rezerwacji bezpośredniej</li>
-        <li><span>✓</span>Osobiste powitanie i lokalne wskazówki</li>
-        <li><span>✓</span>Pomoc z autem, łodzią i świętowaniem</li>
-        <li><span>✓</span>Darmowy prywatny parking</li>
-      </ul>
+      <span class="eyebrow rv">Dostępność na Airbnb</span>
+      <h2 class="rv d1">Zaplanuj pobyt</h2>
+      <p class="rv d2" style="margin-top:18px;opacity:.85;max-width:44ch">Dostępne terminy, ceny i zasady rezerwacji znajdziesz na Airbnb.</p>
+      <a class="btn btn-primary" style="margin-top:24px" href="https://www.airbnb.com/rooms/45336428">Sprawdź terminy</a>
     </div>
-    <form class="card rv d1" id="form">
-      <div id="formBody">
-        <h3>Sprawdź dostępność</h3>
-        <p class="sub">Podgląd: formularz to makieta i niczego jeszcze nie wysyła.</p>
-        <div class="row"><div><label for="ci">Przyjazd</label><input type="date" id="ci" required></div><div><label for="co">Wyjazd</label><input type="date" id="co" required></div></div>
-        <div class="row"><div><label for="g">Goście</label><select id="g"><option>2 dorosłych</option><option>1 dorosły</option><option>3 osoby</option><option>4 osoby</option></select></div><div><label for="oc">Okazja</label><select id="oc"><option>Wakacje</option><option>Podróż poślubna</option><option>Rocznica</option><option>Zaręczyny</option><option>Urodziny</option></select></div></div>
-        <div class="row"><div><label for="n">Imię</label><input id="n" required placeholder="Twoje imię"></div><div><label for="e">E-mail</label><input type="email" id="e" required placeholder="ty@email.com"></div></div>
-        <button class="btn btn-primary" type="submit">Wyślij zapytanie →</button>
-        <p class="note" id="nights">Odpowiedź zwykle w ciągu godziny</p>
-        <div class="or"><a class="btn" href="https://wa.me/306909112806" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.airbnb.co.uk/rooms/45336428" target="_blank" rel="noopener">Rezerwuj na Airbnb</a></div>
-      </div>
-      <div class="ok" id="ok"><h3>Dziękujemy! ☀️</h3><p class="sub" style="margin-top:10px">Fotios wkrótce odpisze z dostępnością i najlepszą ceną.</p></div>
-    </form>
+    <div class="card rv d1">
+      <h3>Kontakt</h3>
+      <p class="sub">Jeśli masz ogólne pytanie, możesz napisać przez WhatsApp.</p>
+      <a class="btn btn-dark" href="https://wa.me/306909112806">Napisz na WhatsAppie</a>
+    </div>
   </div>
 </section>
 
@@ -650,13 +635,13 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 <footer>
   <div class="wrap">
     <div><a href="#top" class="logo" style="font-size:32px">Sylvia's Villa</a><p style="margin-top:12px;max-width:36ch">Prywatna willa cykladzka z ciepłym jacuzzi w Imerovigli na Santorini.</p></div>
-    <div><h4>Kontakt</h4><p><a href="https://wa.me/306909112806">WhatsApp</a><br><a href="#book">Zapytanie o rezerwację</a></p></div>
+    <div><h4>Kontakt</h4><p><a href="https://wa.me/306909112806">WhatsApp</a><br><a href="https://www.airbnb.com/rooms/45336428">Dostępność na Airbnb</a></p></div>
     <div><h4>Zobacz</h4><p><a href="#villa">Willa</a><br><a href="#gallery">Galeria</a><br><a href="#reviews">Opinie</a><br><a href="#location">Lokalizacja</a></p></div>
     <div class="legal"><span>Imerovigli, 847 00 Santorini, Greece</span><span>Nr rejestracji 00002053066</span></div>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="s1"><b>Sylvia's Villa</b><span>★ 4.95 · ciepłe jacuzzi · widok na morze</span></div><a href="#book" class="btn btn-primary">Sprawdź terminy</a></div>
+<div class="sticky" id="sticky"><div class="s1"><b>Sylvia's Villa</b><span>★ 4.95 · ciepłe jacuzzi · widok na morze</span></div><a href="https://www.airbnb.com/rooms/45336428" class="btn btn-primary">Sprawdź terminy</a></div>
 
 <div class="lb" id="lb"><button class="x" aria-label="Zamknij">×</button><button class="pv" aria-label="Poprzednie">‹</button><img id="lbImg" alt=""><button class="nx" aria-label="Następne">›</button><div class="cnt" id="lbCnt"></div></div>
 
@@ -703,12 +688,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');bo.disconnect()}}),{threshold:.3});
   bo.observe(document.getElementById('bars'));
 
-  // Booking form (demo: no data is sent)
-  const ci=document.getElementById('ci'),co=document.getElementById('co'),nights=document.getElementById('nights');
-  const today=new Date().toISOString().slice(0,10);ci.min=today;co.min=today;
-  const upd=()=>{if(ci.value){co.min=ci.value}if(ci.value&&co.value){const n=Math.round((new Date(co.value)-new Date(ci.value))/864e5);nights.textContent=n>0?`Liczba nocy na Santorini: ${n} ☀️  Odpowiedź zwykle w ciągu godziny`:'Wyjazd musi być po przyjeździe'}};
-  ci.onchange=upd;co.onchange=upd;
-  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formBody').style.display='none';document.getElementById('ok').style.display='block'});
+
 })();
 </script>
 </body>
