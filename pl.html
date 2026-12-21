@@ -442,7 +442,21 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <span class="eyebrow rv">Galeria</span>
     <h2 class="rv d1">Odkryj Santorini</h2>
     <p class="lead gallery-scope">Zdjęcia wyspy i wybrzeża, nie samej willi.</p>
-    <div class="masonry" id="masonry"></div>
+    <div class="masonry" id="masonry">
+      <figure><a class="photo-open" href="img/p57.jpg"><img src="img/m/p57.jpg" alt="Kaldera Santorini" width="900" height="600" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/santorini/b57.webp"><img src="img/santorini/m/b57.webp" alt="Biała uliczka z kwitnącą bugenwillą" width="453" height="680" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/p55.jpg"><img src="img/m/p55.jpg" alt="Niebieska kopuła nad kalderą" width="900" height="600" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/santorini/b12.webp"><img src="img/santorini/m/b12.webp" alt="Czerwona fasada z łukowym wejściem" width="453" height="680" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/p54.jpg"><img src="img/m/p54.jpg" alt="Biała zabudowa Santorini" width="900" height="600" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/santorini/b25.webp"><img src="img/santorini/m/b25.webp" alt="Skalisty brzeg Santorini" width="680" height="453" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/p56.jpg"><img src="img/m/p56.jpg" alt="Cykladzki wiatrak na Santorini" width="600" height="900" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/santorini/b39.webp"><img src="img/santorini/m/b39.webp" alt="Biały łuk z dzwonami nad Morzem Egejskim" width="680" height="453" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/p52.jpg"><img src="img/m/p52.jpg" alt="Panorama wybrzeża Santorini" width="900" height="506" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/santorini/b33.webp"><img src="img/santorini/m/b33.webp" alt="Kamienne schody schodzące w stronę morza" width="453" height="680" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/p53.jpg"><img src="img/m/p53.jpg" alt="Fale przy brzegu Santorini" width="900" height="506" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/santorini/b10.webp"><img src="img/santorini/m/b10.webp" alt="Biała dzwonnica na tle błękitnego nieba" width="453" height="680" loading="lazy" decoding="async"></a></figure>
+      <figure><a class="photo-open" href="img/santorini/b51.webp"><img src="img/santorini/m/b51.webp" alt="Statki na wodach kaldery Santorini" width="680" height="453" loading="lazy" decoding="async"></a></figure>
+    </div>
     
   </div>
 </section>
@@ -660,23 +674,15 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 <script>
 (function(){
   // Santorini scenery from the WeTransfer photo set.
-  const scenery={"52":["Panorama wybrzeża Santorini"],"53":["Fale przy brzegu Santorini"],"54":["Biała zabudowa Santorini"],"55":["Niebieska kopuła nad kalderą"],"56":["Cykladzki wiatrak na Santorini"],"57":["Kaldera Santorini"]};
   const mas=document.getElementById('masonry');
-  const photos=[57,55,54,56,52,53];
-  photos.forEach(n=>{
-    const f=document.createElement('figure');
-    const b=document.createElement('button');b.type='button';b.className='photo-open';
-    const img=new Image();img.src='img/m/p'+n+'.jpg';img.alt=scenery[n][0];img.dataset.photo=n;img.loading='lazy';
-    b.appendChild(img);f.appendChild(b);mas.appendChild(f);
-  });
 
   // Lightbox (gallery + space images)
   const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCnt=document.getElementById('lbCnt');
   let list=[],alts=[],idx=0,returnFocus=null;
-  const show=()=>{lbImg.src=list[idx];lbImg.alt=alts[idx]??(scenery[photos[idx]][0]);lbCnt.textContent=(idx+1)+' / '+list.length};
+  const show=()=>{lbImg.src=list[idx];lbImg.alt=alts[idx]??"";lbCnt.textContent=(idx+1)+' / '+list.length};
   const open=(srcs,i,names=[],trigger=null)=>{list=srcs;alts=names;idx=i;returnFocus=trigger;show();lb.classList.add('on');document.body.style.overflow='hidden';if(trigger)lb.querySelector('.x').focus()};
   const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(returnFocus){returnFocus.focus();returnFocus=null}};
-  mas.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const vis=[...mas.querySelectorAll('figure:not(.hide)')];open(vis.map(v=>v.querySelector('img').src.replace('/m/','/')),vis.indexOf(f))});
+  mas.addEventListener('click',e=>{const a=e.target.closest('a.photo-open');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();const links=[...mas.querySelectorAll('figure:not(.hide) a.photo-open')];open(links.map(link=>link.href),links.indexOf(a),links.map(link=>link.querySelector('img').alt),a)});
   document.querySelectorAll('.space-imgs').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const imgs=[...g.querySelectorAll('img')];open(imgs.map(v=>v.src.replace('/m/','/')),imgs.indexOf(e.target))}));
   document.querySelectorAll('.interior-photos').forEach(g=>g.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();const links=[...g.querySelectorAll('a')];open(links.map(link=>link.href),links.indexOf(a),links.map(link=>link.querySelector('img').alt),a)}));
   lb.querySelector('.x').onclick=close;
