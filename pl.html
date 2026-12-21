@@ -340,14 +340,22 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 .villa-interior .interior-grid p{margin:0;color:rgba(255,255,255,.85);font-size:15px;line-height:1.5}
 @media(max-width:800px){.villa-interior .interior-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.villa-interior .interior-grid{grid-template-columns:1fr;gap:9px}.villa-interior .interior-grid li{padding:14px 16px}.villa-interior .interior-links a{padding:12px 16px}}
-/* Interior photographs */
-.villa-interior .interior-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}
-.villa-interior .interior-photos figure{margin:0;min-width:0}
+/* Interior photographs — one strong lead, three supporting views */
+.villa-interior .interior-photos{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));height:clamp(470px,57vw,650px);gap:14px;margin:26px 0 0}
+.villa-interior .interior-photos figure{margin:0;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:7px}
+.villa-interior .interior-photos figure:first-child{grid-row:span 3}
 .villa-interior .interior-photos a{display:block;position:relative;overflow:hidden;border-radius:12px;cursor:zoom-in}
 .villa-interior .interior-photos a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.villa-interior .interior-photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.villa-interior .interior-photos figcaption{font-size:.875rem;line-height:1.35;margin-top:8px}
-@media(max-width:720px){.villa-interior .interior-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.villa-interior .interior-photos img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 63%}
+.villa-interior .interior-photos figure:first-child img{object-position:center 69%}
+.villa-interior .interior-photos figcaption{font-size:.875rem;line-height:1.35}
+@media(max-width:720px){
+  .villa-interior .interior-photos{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;height:auto;gap:10px}
+  .villa-interior .interior-photos figure:first-child{grid-column:1/-1;grid-row:auto}
+  .villa-interior .interior-photos figure:first-child a{aspect-ratio:4/3}
+  .villa-interior .interior-photos figure:not(:first-child) a{aspect-ratio:1/1}
+  .villa-interior .interior-photos figcaption{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -398,7 +406,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <h2 id="inside-title">Wnętrze Sylvia’s Villa</h2>
     <p class="lead" style="margin-top:12px">Prywatna willa dla maksymalnie 4 osób. Sypialnia dla dwojga, dodatkowe miejsca do spania w salonie i dwie osobne łazienki.</p>
     <div class="interior-photos" role="group" aria-label="Zdjęcia wnętrza">
-      <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure>
+      <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" srcset="img/interior/m/salon.webp 540w, img/interior/salon.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 55vw, 680px" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure>
       <figure><a href="img/interior/dining.webp"><img src="img/interior/m/dining.webp" width="540" height="720" alt="Okrągły stół i krzesła w otwartej części dziennej" loading="lazy" decoding="async"></a><figcaption>Jadalnia</figcaption></figure>
       <figure><a href="img/interior/kitchen.webp"><img src="img/interior/m/kitchen.webp" width="540" height="720" alt="Białe szafki, piekarnik i ciemny blat" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure>
       <figure><a href="img/interior/seating.webp"><img src="img/interior/m/seating.webp" width="540" height="720" alt="Sofa i okno z widokiem na morze" loading="lazy" decoding="async"></a><figcaption>Strefa wypoczynku</figcaption></figure>
