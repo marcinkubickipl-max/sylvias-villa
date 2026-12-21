@@ -372,6 +372,20 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 .booking-choices{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .booking-choices .btn{max-width:100%;text-align:left;white-space:normal}
 @media(max-width:600px){.hero .hero-name{font-size:clamp(34px,9vw,54px)}.booking-choices .btn{flex-basis:100%}}
+/* Keep each Christina room gallery separate, including its lightbox sequence. */
+.christina-rooms{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:clamp(16px,3vw,34px);margin-top:24px}
+.christina-room{min-width:0}
+.christina-room h4{font-size:clamp(20px,2.4vw,27px);margin:0 0 12px;line-height:1.15}
+.villa-interior .christina-room .interior-photos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;height:auto;margin:0;gap:12px}
+.villa-interior .christina-room .interior-photos figure:first-child{grid-row:auto;grid-column:auto}
+.villa-interior .christina-room .interior-photos a{aspect-ratio:3/4}
+.villa-interior .christina-lounge .interior-photos figure:first-child{grid-column:1/-1}
+.villa-interior .christina-lounge .interior-photos figure:first-child a{aspect-ratio:16/10}
+.unit-photos .room-link,.unit-card .room-link{color:inherit;text-underline-offset:3px}
+.unit-card .room-link{margin-top:12px}
+.unit-photos .room-link{display:inline-block;margin-top:18px}
+#inside-photos{scroll-margin-top:105px}
+@media(max-width:720px){.christina-rooms{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -415,24 +429,35 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <div class="unit-picker">
       <article class="unit-card" id="sylvias-villa">
         <h3>Sylvia’s Villa</h3>
-        <ul><li>Do 4 gości</li><li>Sypialnia z łóżkiem queen-size</li><li>Salon z dwiema rozkładanymi sofami</li><li>Dwie osobne łazienki i wyposażona kuchnia</li><li>Prywatne, podgrzewane jacuzzi</li></ul>
+        <ul><li>Dwie osobne łazienki</li><li>Wyposażona kuchnia</li><li>Sypialnia z łóżkiem queen-size</li><li>Salon z dwiema rozkładanymi sofami</li><li>Dwie osobne łazienki i wyposażona kuchnia</li><li>Prywatne, podgrzewane jacuzzi</li></ul>
+        <p>Zdjęcia salonu, kuchni, sypialni i łazienek Sylvia’s Villa są w ogłoszeniu Airbnb.</p>
         <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Zdjęcia i dostępność · Sylvia’s Villa</a>
       </article>
       <article class="unit-card" id="christinas-villa">
         <h3>Christina’s Villa</h3>
-        <ul><li>Do 5 gości</li><li>2 sypialnie</li><li>2 łazienki</li><li>Prywatny basen infinity</li></ul>
+        <ul><li>Do 5 gości</li><li>2 sypialnie</li><li>2 łazienki</li><li>Prywatny basen infinity</li><li>Salon i jadalnia</li><li>Wyposażona kuchnia</li></ul>
         <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45480773">Zdjęcia i dostępność · Christina’s Villa</a>
+        <a class="room-link" href="#inside-photos">Zobacz wnętrza Christina’s Villa</a>
       </article>
     </div>
     <div class="unit-photos" id="inside-photos" role="region" aria-labelledby="inside-photos-title">
-      <h3 id="inside-photos-title">Zdjęcia wnętrza</h3>
-      <p>Te zdjęcia pokazują jeden z apartamentów. Przed rezerwacją poproś gospodarza o zdjęcia apartamentu, który Cię interesuje.</p>
-      <div class="interior-photos" role="group" aria-label="Zdjęcia wnętrza">
-      <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" srcset="img/interior/m/salon.webp 540w, img/interior/salon.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 55vw, 680px" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure>
-      <figure><a href="img/interior/dining.webp"><img src="img/interior/m/dining.webp" width="540" height="720" alt="Okrągły stół i krzesła w otwartej części dziennej" loading="lazy" decoding="async"></a><figcaption>Jadalnia</figcaption></figure>
-      <figure><a href="img/interior/kitchen.webp"><img src="img/interior/m/kitchen.webp" width="540" height="720" alt="Białe szafki, piekarnik i ciemny blat" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure>
-      <figure><a href="img/interior/seating.webp"><img src="img/interior/m/seating.webp" width="540" height="720" alt="Sofa i okno z widokiem na morze" loading="lazy" decoding="async"></a><figcaption>Strefa wypoczynku</figcaption></figure>
-    </div>
+      <h3 id="inside-photos-title">Wnętrza Christina’s Villa</h3>
+      <p>Zobacz salon, jadalnię i kuchnię Christina’s Villa po odświeżeniu. Zdjęcia sypialni i łazienek są w ogłoszeniu na Airbnb.</p>
+      <div class="christina-rooms">
+      <div class="christina-room christina-lounge">
+        <h4 id="christina-lounge-title">Salon i jadalnia</h4>
+        <div class="interior-photos" role="group" aria-labelledby="christina-lounge-title">
+          <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" srcset="img/interior/m/salon.webp 540w, img/interior/salon.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 55vw, 680px" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure><figure><a href="img/interior/dining.webp"><img src="img/interior/m/dining.webp" width="540" height="720" alt="Okrągły stół i krzesła w otwartej części dziennej" loading="lazy" decoding="async"></a><figcaption>Jadalnia</figcaption></figure><figure><a href="img/interior/seating.webp"><img src="img/interior/m/seating.webp" width="540" height="720" alt="Sofa i okno z widokiem na morze" loading="lazy" decoding="async"></a><figcaption>Strefa wypoczynku</figcaption></figure>
+        </div>
+      </div>
+      <div class="christina-room christina-kitchen">
+        <h4 id="christina-kitchen-title">Kuchnia</h4>
+        <div class="interior-photos" role="group" aria-labelledby="christina-kitchen-title">
+          <figure><a href="img/interior/kitchen.webp"><img src="img/interior/m/kitchen.webp" width="540" height="720" alt="Białe szafki, piekarnik i ciemny blat" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure><figure><a href="img/interior/kitchen-sink.webp"><img src="img/interior/m/kitchen-sink.webp" width="540" height="720" alt="Zbliżenie białej kuchni, piekarnika i okna nad zlewem" loading="lazy" decoding="async"></a><figcaption>Kuchnia i zlew</figcaption></figure>
+        </div>
+      </div>
+      </div>
+      <a class="room-link" href="https://www.airbnb.com/rooms/45480773">Zdjęcia sypialni i łazienek na Airbnb</a>
     </div>
   </div>
 </section>
