@@ -11,11 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --white:#FBF8F3; --sand:#F1E9DC; --sand-2:#E6D9C4;
-  --aegean:#173A63; --aegean-2:#0F2A4A; --sea:#2F6FA8; --sky:#DCE8F3;
-  --ochre:#C98A2E; --ochre-2:#B47622; --terracotta:#B9603A;
-  --stone:#2A2622; --stone-2:#5C544C; --line:rgba(42,38,34,.12);
-  --radius:22px; --shadow:0 20px 60px -20px rgba(15,42,74,.35);
+  --white:#FAFCFF; --sand:#EAF3FC; --sand-2:#D2E4F6;
+  --aegean:#0E4A94; --aegean-2:#0A3570; --sea:#2E8BDB; --sky:#D9ECFF;
+  --ochre:#1F78D1; --ochre-2:#1560B0; --terracotta:#2E8BDB;
+  --stone:#14253A; --stone-2:#4B5E75; --line:rgba(14,74,148,.14);
+  --radius:22px; --shadow:0 20px 60px -20px rgba(10,53,112,.35);
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,7 +31,7 @@ h2 em,h1 em{font-style:italic;color:var(--ochre)}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--stone-2);max-width:60ch}
 section{padding:clamp(80px,11vw,150px) 0}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;font-family:var(--sans)}
-.btn-primary{background:var(--ochre);color:#fff;box-shadow:0 10px 30px -8px rgba(201,138,46,.7)}
+.btn-primary{background:var(--ochre);color:#fff;box-shadow:0 10px 30px -8px rgba(31,120,209,.6)}
 .btn-primary:hover{background:var(--ochre-2);transform:translateY(-2px)}
 .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px)}
 .btn-ghost:hover{background:rgba(255,255,255,.26)}
@@ -47,10 +47,10 @@ section{padding:clamp(80px,11vw,150px) 0}
 .nav ul a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;opacity:.9}
 .nav ul a:hover{opacity:1}
 .nav .btn{padding:12px 22px;gap:0}
-.nav.solid{background:rgba(251,248,243,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.nav.solid{background:rgba(250,252,255,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
 .nav.solid .logo,.nav.solid ul a{color:var(--aegean)}
 @media(max-width:900px){.nav ul{display:none}}
-@media(max-width:600px){.logo{font-size:23px}.logo small{letter-spacing:.2em;white-space:nowrap}.nav .btn{padding:10px 16px;font-size:13px;white-space:nowrap}.nav .btn .long{display:none}.hero::after{background:linear-gradient(180deg,rgba(15,42,74,.5) 0%,rgba(15,42,74,.15) 30%,rgba(10,25,45,.6) 55%,rgba(10,25,45,.92) 100%)}.hero-cta .btn{flex:1 1 100%;justify-content:center}}
+@media(max-width:600px){.logo{font-size:23px}.logo small{letter-spacing:.2em;white-space:nowrap}.nav .btn{padding:10px 16px;font-size:13px;white-space:nowrap}.nav .btn .long{display:none}.hero::after{background:linear-gradient(180deg,rgba(10,53,112,.5) 0%,rgba(10,53,112,.15) 30%,rgba(6,34,76,.6) 55%,rgba(6,34,76,.92) 100%)}.hero-cta .btn{flex:1 1 100%;justify-content:center}}
 
 /* HERO */
 .hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;display:flex;align-items:flex-end;padding:0 0 clamp(40px,7vw,90px)}
@@ -58,13 +58,13 @@ section{padding:clamp(80px,11vw,150px) 0}
 .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.8s ease}
 .hero-bg img.on{opacity:1;animation:kb 12s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,74,.45) 0%,rgba(15,42,74,0) 30%,rgba(15,42,74,.1) 55%,rgba(10,25,45,.82) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,53,112,.45) 0%,rgba(10,53,112,0) 30%,rgba(10,53,112,.1) 55%,rgba(6,34,76,.82) 100%)}
 .hero .wrap{position:relative;z-index:2}
 .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font-size:13px;font-weight:600}
 .chip .star{color:#FFD27A}
 .hero h1{font-size:clamp(54px,10vw,150px);font-weight:400;max-width:17ch}
-.hero h1 em{color:#FFD9A0}
+.hero h1 em{color:#fff}
 .hero p{font-size:clamp(17px,1.8vw,22px);max-width:46ch;margin:22px 0 34px;opacity:.92;font-weight:300}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
 .scroll-hint{position:absolute;right:clamp(16px,4vw,48px);bottom:40px;z-index:2;writing-mode:vertical-rl;font-size:11px;letter-spacing:.35em;text-transform:uppercase;opacity:.8;display:flex;align-items:center;gap:14px}
@@ -110,10 +110,10 @@ section{padding:clamp(80px,11vw,150px) 0}
 /* PARALLAX QUOTE */
 .para{position:relative;min-height:90vh;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;padding:120px 0}
 .para img{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover;will-change:transform}
-.para::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,25,45,.25),rgba(10,25,45,.7))}
+.para::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,34,76,.25),rgba(6,34,76,.7))}
 .para .wrap{position:relative;z-index:2}
 .para h2{font-size:clamp(40px,6.5vw,96px);font-weight:400;max-width:16ch;margin:18px auto 0}
-.para .eyebrow{color:#FFD9A0}
+.para .eyebrow{color:#BFE0FF}
 
 /* DAY TIMELINE */
 .day-head{text-align:center;max-width:760px;margin:0 auto 70px}
@@ -172,7 +172,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 .more-wrap{text-align:center;margin-top:30px}
 
 /* LIGHTBOX */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(8,18,32,.96);display:none;align-items:center;justify-content:center}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,26,58,.96);display:none;align-items:center;justify-content:center}
 .lb.on{display:flex}
 .lb img{max-width:92vw;max-height:84vh;border-radius:0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:54px;height:54px;border-radius:50%;font-size:24px;cursor:pointer}
@@ -205,7 +205,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 .ex{position:relative;border-radius:var(--radius);overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end;padding:32px}
 .ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
 .ex:hover img{transform:scale(1.07)}
-.ex::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,25,45,.88))}
+.ex::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(6,34,76,.88))}
 .ex div{position:relative;z-index:2}
 .ex h3{font-size:36px;margin-bottom:8px}
 .ex p{font-size:15px;opacity:.9}
@@ -217,10 +217,10 @@ section{padding:clamp(80px,11vw,150px) 0}
 .route::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--sea) 0 6px,transparent 6px 12px)}
 .stop{position:relative;padding:0 0 26px}
 .stop::before{content:"";position:absolute;left:-31px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--white);border:3px solid var(--sea)}
-.stop.home::before{background:var(--ochre);border-color:var(--ochre);box-shadow:0 0 0 6px rgba(201,138,46,.2)}
+.stop.home::before{background:var(--ochre);border-color:var(--ochre);box-shadow:0 0 0 6px rgba(31,120,209,.2)}
 .stop b{display:block;font-size:17px}
 .stop span{font-size:14px;color:var(--stone-2)}
-.map{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#2F6FA8,#173A63);aspect-ratio:4/5;box-shadow:var(--shadow)}
+.map{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#2E8BDB,#0E4A94);aspect-ratio:4/5;box-shadow:var(--shadow)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .pulse{animation:pulse 2.4s infinite;transform-origin:center;transform-box:fill-box}
 @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
@@ -241,9 +241,9 @@ section{padding:clamp(80px,11vw,150px) 0}
 /* BOOK */
 .book{position:relative;color:#fff;overflow:hidden}
 .book>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.book::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,25,45,.88),rgba(10,25,45,.55));z-index:1}
+.book::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,34,76,.88),rgba(6,34,76,.55));z-index:1}
 .book .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
-.book h2 em{color:#FFD9A0}
+.book h2 em{color:#BFE0FF}
 .perks{list-style:none;margin-top:30px;display:grid;gap:14px}
 .perks li{display:flex;gap:14px;align-items:center}
 .perks li span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:0 0 34px}
@@ -281,7 +281,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 @media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
 
 /* STICKY BAR */
-.sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;background:rgba(15,42,74,.94);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 10px 10px 26px;display:flex;align-items:center;gap:22px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1);width:max-content;max-width:calc(100% - 32px)}
+.sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;background:rgba(10,53,112,.94);backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:10px 10px 10px 26px;display:flex;align-items:center;gap:22px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1);width:max-content;max-width:calc(100% - 32px)}
 .sticky.on{transform:translate(-50%,0)}
 .sticky .s1{font-size:13px;line-height:1.3}
 .sticky .s1 b{font-family:var(--serif);font-size:20px;font-weight:500;display:block}
@@ -394,7 +394,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 </style>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;right:0;z-index:70;background:#C98A2E;color:#fff;font:600 12px Manrope,sans-serif;text-align:center;padding:6px 12px;letter-spacing:.04em">Podgląd projektu · to nie jest oficjalna strona rezerwacji</div>
+<div style="position:fixed;top:0;left:0;right:0;z-index:70;background:#1F78D1;color:#fff;font:600 12px Manrope,sans-serif;text-align:center;padding:6px 12px;letter-spacing:.04em">Podgląd projektu · to nie jest oficjalna strona rezerwacji</div>
 
 <nav class="nav" id="nav">
   <div class="wrap">
@@ -525,7 +525,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   
   <div class="wrap">
     <span class="eyebrow rv">Wschód słońca z tarasu</span>
-    <h2 class="rv d1">„Widok na morze <em style="color:#FFD9A0">zapiera dech</em>”</h2>
+    <h2 class="rv d1">„Widok na morze <em style="color:#BFE0FF">zapiera dech</em>”</h2>
     <p class="rv d2" style="margin-top:22px;opacity:.85">Wspomina o tym 65 gości</p>
   </div>
 </section>
@@ -639,17 +639,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <svg viewBox="0 0 400 500">
         <defs><pattern id="w" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 q4-4 8 0 t8 0" stroke="rgba(255,255,255,.08)" fill="none"/></pattern></defs>
         <rect width="400" height="500" fill="url(#w)"/>
-        <path d="M150 40 C210 30 270 60 285 110 C300 160 275 200 290 250 C305 300 300 360 270 410 C245 450 200 470 175 455 C190 420 215 380 212 330 C210 280 190 250 196 210 C200 170 180 140 160 120 C140 100 118 70 150 40Z" fill="#F3EBDD" stroke="#fff" stroke-width="2"/>
-        <path d="M110 110 C95 140 100 190 128 215 C138 195 122 160 128 125Z" fill="#F3EBDD" opacity=".85"/>
-        <g font-family="Manrope,sans-serif" font-size="12" fill="#2A2622" font-weight="600">
-          <circle cx="170" cy="62" r="5" fill="#173A63"/><text x="182" y="66">Oia</text>
-          <circle cx="210" cy="240" r="5" fill="#173A63"/><text x="222" y="252">Fira</text>
-          <circle cx="262" cy="270" r="5" fill="#173A63"/><text x="214" y="290">Lotnisko</text>
-          <circle cx="214" cy="335" r="5" fill="#173A63"/><text x="204" y="339" text-anchor="end" fill="#fff">Port Athinios</text>
-          <circle cx="222" cy="205" r="9" fill="#C98A2E" class="pulse"/>
-          <circle cx="222" cy="205" r="7" fill="#C98A2E" stroke="#fff" stroke-width="2"/>
-          <text x="236" y="200" fill="#B47622" font-size="13" font-weight="700">Sylvia's Villa</text>
-          <text x="236" y="215" font-size="10" fill="#5C544C">Imerovigli</text>
+        <path d="M150 40 C210 30 270 60 285 110 C300 160 275 200 290 250 C305 300 300 360 270 410 C245 450 200 470 175 455 C190 420 215 380 212 330 C210 280 190 250 196 210 C200 170 180 140 160 120 C140 100 118 70 150 40Z" fill="#EAF3FC" stroke="#fff" stroke-width="2"/>
+        <path d="M110 110 C95 140 100 190 128 215 C138 195 122 160 128 125Z" fill="#EAF3FC" opacity=".85"/>
+        <g font-family="Manrope,sans-serif" font-size="12" fill="#14253A" font-weight="600">
+          <circle cx="170" cy="62" r="5" fill="#0E4A94"/><text x="182" y="66">Oia</text>
+          <circle cx="210" cy="240" r="5" fill="#0E4A94"/><text x="222" y="252">Fira</text>
+          <circle cx="262" cy="270" r="5" fill="#0E4A94"/><text x="214" y="290">Lotnisko</text>
+          <circle cx="214" cy="335" r="5" fill="#0E4A94"/><text x="204" y="339" text-anchor="end" fill="#fff">Port Athinios</text>
+          <circle cx="222" cy="205" r="9" fill="#1F78D1" class="pulse"/>
+          <circle cx="222" cy="205" r="7" fill="#1F78D1" stroke="#fff" stroke-width="2"/>
+          <text x="236" y="200" fill="#1560B0" font-size="13" font-weight="700">Sylvia's Villa</text>
+          <text x="236" y="215" font-size="10" fill="#4B5E75">Imerovigli</text>
         </g>
         <text x="70" y="290" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="rgba(255,255,255,.7)">Kaldera</text>
         <text x="300" y="150" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="rgba(255,255,255,.7)">M. Egejskie</text>
