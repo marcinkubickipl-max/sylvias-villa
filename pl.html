@@ -340,6 +340,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 .villa-interior .interior-grid p{margin:0;color:rgba(255,255,255,.85);font-size:15px;line-height:1.5}
 @media(max-width:800px){.villa-interior .interior-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.villa-interior .interior-grid{grid-template-columns:1fr;gap:9px}.villa-interior .interior-grid li{padding:14px 16px}.villa-interior .interior-links a{padding:12px 16px}}
+/* Interior photographs */
+.villa-interior .interior-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.villa-interior .interior-photos figure{margin:0;min-width:0}
+.villa-interior .interior-photos a{display:block;position:relative;overflow:hidden;border-radius:12px;cursor:zoom-in}
+.villa-interior .interior-photos a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.villa-interior .interior-photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.villa-interior .interior-photos figcaption{font-size:.875rem;line-height:1.35;margin-top:8px}
+@media(max-width:720px){.villa-interior .interior-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 </style>
 </head>
 <body>
@@ -389,9 +397,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <span class="eyebrow">Zobacz, co wynajmujesz</span>
     <h2 id="inside-title">Wnętrze Sylvia’s Villa</h2>
     <p class="lead" style="margin-top:12px">Prywatna willa dla maksymalnie 4 osób. Sypialnia dla dwojga, dodatkowe miejsca do spania w salonie i dwie osobne łazienki.</p>
+    <div class="interior-photos" role="group" aria-label="Zdjęcia wnętrza">
+      <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure>
+      <figure><a href="img/interior/dining.webp"><img src="img/interior/m/dining.webp" width="540" height="720" alt="Okrągły stół i krzesła w otwartej części dziennej" loading="lazy" decoding="async"></a><figcaption>Jadalnia</figcaption></figure>
+      <figure><a href="img/interior/kitchen.webp"><img src="img/interior/m/kitchen.webp" width="540" height="720" alt="Białe szafki, piekarnik i ciemny blat" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure>
+      <figure><a href="img/interior/seating.webp"><img src="img/interior/m/seating.webp" width="540" height="720" alt="Sofa i okno z widokiem na morze" loading="lazy" decoding="async"></a><figcaption>Strefa wypoczynku</figcaption></figure>
+    </div>
     <div class="interior-links">
-      <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Zobacz zdjęcia wnętrza na Airbnb</a>
-      <small>W ogłoszeniu wybierz „Pokaż wszystkie zdjęcia”.</small>
+      <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Sprawdź dostępność na Airbnb</a>
     </div>
     <ul class="interior-grid">
       <li><h3>Sypialnia</h3><p>Łóżko queen-size i prywatna łazienka.</p></li>
@@ -651,12 +664,13 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 
   // Lightbox (gallery + space images)
   const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCnt=document.getElementById('lbCnt');
-  let list=[],idx=0;
-  const show=()=>{lbImg.src=list[idx];lbImg.alt=scenery[photos[idx]][0];lbCnt.textContent=(idx+1)+' / '+list.length};
-  const open=(srcs,i)=>{list=srcs;idx=i;show();lb.classList.add('on');document.body.style.overflow='hidden'};
-  const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+  let list=[],alts=[],idx=0,returnFocus=null;
+  const show=()=>{lbImg.src=list[idx];lbImg.alt=alts[idx]??(scenery[photos[idx]][0]);lbCnt.textContent=(idx+1)+' / '+list.length};
+  const open=(srcs,i,names=[],trigger=null)=>{list=srcs;alts=names;idx=i;returnFocus=trigger;show();lb.classList.add('on');document.body.style.overflow='hidden';if(trigger)lb.querySelector('.x').focus()};
+  const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(returnFocus){returnFocus.focus();returnFocus=null}};
   mas.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const vis=[...mas.querySelectorAll('figure:not(.hide)')];open(vis.map(v=>v.querySelector('img').src.replace('/m/','/')),vis.indexOf(f))});
   document.querySelectorAll('.space-imgs').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const imgs=[...g.querySelectorAll('img')];open(imgs.map(v=>v.src.replace('/m/','/')),imgs.indexOf(e.target))}));
+  document.querySelectorAll('.interior-photos').forEach(g=>g.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();const links=[...g.querySelectorAll('a')];open(links.map(link=>link.href),links.indexOf(a),links.map(link=>link.querySelector('img').alt),a)}));
   lb.querySelector('.x').onclick=close;
   lb.querySelector('.nx').onclick=()=>{idx=(idx+1)%list.length;show()};
   lb.querySelector('.pv').onclick=()=>{idx=(idx-1+list.length)%list.length;show()};
