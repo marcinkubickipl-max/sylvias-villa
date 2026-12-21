@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sylvia's Villa · Imerovigli, Santorini</title>
-<meta name="description" content="Prywatna willa cykladzka w Imerovigli na Santorini. Podgrzewane jacuzzi z widokiem na wschód słońca nad Morzem Egejskim, 1 sypialnia, 2 łazienki, dla 4 osób. Ocena 4.95 od 107 gości.">
+<meta name="description" content="Prywatna willa w Imerovigli na Santorini dla 4 osób, z podgrzewanym jacuzzi i tarasem z widokiem na Morze Egejskie. Sprawdź dostępne terminy na Airbnb.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -308,6 +308,27 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 .photo-open{background:none;border:0;padding:0;width:100%;display:block;cursor:zoom-in}
 .photo-open:focus-visible{outline:2px solid var(--aegean);outline-offset:-3px}
 @media(max-width:700px){.moments.scenery-text-only{grid-template-columns:1fr}}
+
+/* Show the villa and usable actions on the first screen. */
+.hero{min-height:clamp(580px,86svh,810px);padding:112px 0 42px;align-items:flex-end}
+.hero .hero-name{max-width:none;margin:0;font-size:clamp(47px,9vw,126px);line-height:.95}
+.hero .hero-location{display:block;font:600 clamp(12px,1.3vw,16px)/1.35 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+.hero .hero-intro{max-width:48ch;font-size:clamp(16px,1.55vw,21px);line-height:1.55;margin:14px 0 16px}
+.hero-practical{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:8px 18px;font:600 14px/1.35 var(--sans);margin-bottom:20px}
+.hero-practical li::before{content:"✓";margin-inline-end:6px}
+.hero .hero-scenery-note{position:absolute;right:clamp(12px,3vw,32px);bottom:12px;margin:0;font-size:11px;z-index:2}
+.hero .hero-cta .btn{min-height:44px;text-align:center;padding:11px 18px}
+.hero-bg img{object-position:center 55%;transform:none}
+.hero-bg img.on{animation:none}
+.gal .gallery-scope{margin:12px 0 28px}
+@media(max-width:600px){
+  .hero{min-height:min(100svh,690px);padding:116px 0 40px}
+  .hero .hero-name{font-size:clamp(44px,11vw,62px)}
+  .hero .hero-intro{margin:10px 0 14px}
+  .hero-practical{gap:6px 12px;font-size:13px;margin-bottom:16px}
+  .hero-cta{gap:8px}
+  .hero .hero-cta .btn{flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -328,22 +349,18 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-bg" id="heroBg"><img class="on" src="img/p52.jpg" alt="Panorama wybrzeża Santorini" fetchpriority="high"><img class="" src="img/p57.jpg" alt="Kaldera Santorini" ></div>
+  <div class="hero-bg" id="heroBg"><img class="on" src="img/p52.jpg" alt="Panorama wybrzeża Santorini" fetchpriority="high"></div>
   <div class="wrap">
-    <div class="badge-row rv">
-      <span class="chip"><span class="star">★</span> 4.95 · 107 opinii</span>
-      <span class="chip">Ulubieniec gości</span>
-      <span class="chip">Superhost · 6 lat</span>
-    </div>
-    <h1 class="rv d1">Obudź się o <em>egejskim</em> wschodzie słońca</h1>
-    <p class="rv d2">Prywatna willa cykladzka w Imerovigli: podgrzewane jacuzzi, taras z widokiem na morze i spokojna strona Santorini. Dla 2 do 4 gości.</p>
-    <span class="hero-scenery-note">Krajobrazy Santorini</span>
-    <div class="hero-cta rv d3">
-      <a href="#book" class="btn btn-primary">Sprawdź terminy →</a>
-      <a href="#gallery" class="btn btn-ghost">Zobacz zdjęcia Santorini</a>
+    <span class="hero-location">Imerovigli, Santorini</span>
+    <h1 class="hero-name">Sylvia’s Villa</h1>
+    <p class="hero-intro">Spokojny wypoczynek po wschodniej stronie Santorini, między Firą a Oią.</p>
+    <ul class="hero-practical"><li>Do 4 gości</li><li>Prywatne podgrzewane jacuzzi</li><li>Zacieniony taras z widokiem na Morze Egejskie</li></ul>
+    <div class="hero-cta">
+      <a href="https://www.airbnb.co.uk/rooms/45336428" class="btn btn-primary">Sprawdź dostępność na Airbnb</a>
+      <a href="#book" class="btn btn-ghost">Informacje i kontakt</a>
     </div>
   </div>
-  <div class="scroll-hint">Przewiń</div>
+  <span class="hero-scenery-note">Krajobraz Santorini</span>
 </header>
 
 <section class="facts">
@@ -366,6 +383,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <p class="lead rv d2">Poranki zaczynają się w ciepłym jacuzzi, gdy słońce wschodzi nad morzem. Dzień należy do Ciebie: na plażę jest krótki spacer, do Firy i Oia krótka jazda.</p>
       <div class="sign rv d3"><div class="av">F</div><div><b style="color:var(--stone)">Fotios, Twój gospodarz</b><br>Superhost · odpisuje w ciągu godziny</div></div>
     </div>
+  </div>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow rv">Galeria</span>
+    <h2 class="rv d1">Odkryj Santorini</h2>
+    <p class="lead gallery-scope">Zdjęcia wyspy i wybrzeża, nie samej willi.</p>
+    <div class="masonry" id="masonry"></div>
+    
   </div>
 </section>
 
@@ -478,15 +505,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   </div>
 </section>
 
-<section class="gal" id="gallery">
-  <div class="wrap">
-    <span class="eyebrow rv">Galeria</span>
-    <h2 class="rv d1">Zobacz <em>wszystko</em></h2>
-    <p class="lead">Krajobrazy Santorini</p>
-    <div class="masonry" id="masonry"></div>
-    
-  </div>
-</section>
+
 
 <section class="rev" id="reviews">
   <div class="wrap">
@@ -646,7 +665,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   // Santorini scenery from the WeTransfer photo set.
   const scenery={"52":["Panorama wybrzeża Santorini"],"53":["Fale przy brzegu Santorini"],"54":["Biała zabudowa Santorini"],"55":["Niebieska kopuła nad kalderą"],"56":["Cykladzki wiatrak na Santorini"],"57":["Kaldera Santorini"]};
   const mas=document.getElementById('masonry');
-  const photos=[55,54,57,52,56,53];
+  const photos=[57,55,54,56,52,53];
   photos.forEach(n=>{
     const f=document.createElement('figure');
     const b=document.createElement('button');b.type='button';b.className='photo-open';
@@ -671,10 +690,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   // Tabs
   const tabs=document.querySelectorAll('.tab'),spaces=document.querySelectorAll('.space');
   tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));spaces.forEach((s,i)=>s.classList.toggle('on',i==t.dataset.t))});
-
-  // Hero slideshow
-  const hs=[...document.querySelectorAll('#heroBg img')];let h=0;
-  setInterval(()=>{hs[h].classList.remove('on');h=(h+1)%hs.length;void hs[h].offsetWidth;hs[h].classList.add('on')},6500);
 
   // Nav + sticky bar
   const nav=document.getElementById('nav'),st=document.getElementById('sticky'),book=document.getElementById('book');
