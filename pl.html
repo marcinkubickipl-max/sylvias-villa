@@ -356,6 +356,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   .villa-interior .interior-photos figure:not(:first-child) a{aspect-ratio:1/1}
   .villa-interior .interior-photos figcaption{overflow-wrap:anywhere}
 }
+
+/* Accommodation selector: keep booking links scoped to the named listing. */
+.unit-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:28px 34px}
+.unit-card{padding:clamp(16px,2.4vw,27px);border:1px solid rgba(255,255,255,.3);min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.unit-card h3,.unit-photos h3{margin:0 0 12px;font-size:clamp(23px,3vw,34px);line-height:1.15}
+.unit-card ul{margin:0 0 16px;padding-left:1.25em;display:grid;gap:6px}
+.unit-card p,.unit-photos p{color:inherit;opacity:.86;margin:0 0 14px;max-width:62ch}
+.unit-card a.btn{margin-top:auto;max-width:100%;text-align:left;white-space:normal;padding:11px 16px}
+.unit-photos{border-top:1px solid rgba(255,255,255,.25);padding-top:23px}
+#inside,#accommodation-contact{scroll-margin-top:105px}
+@media(max-width:680px){.unit-picker{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -371,7 +382,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <li><a href="#reviews">Opinie</a></li>
       <li><a href="#location">Lokalizacja</a></li>
     </ul>
-    <a href="https://www.airbnb.com/rooms/45336428" class="btn btn-primary">Rezerwuj</a>
+    <a href="#inside" class="btn btn-primary">Apartamenty</a>
   </div>
 </nav>
 
@@ -381,46 +392,43 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <span class="hero-location">Imerovigli, Santorini</span>
     <h1 class="hero-name">Sylvia’s Villa</h1>
     <p class="hero-intro">Spokojny wypoczynek po wschodniej stronie Santorini, między Firą a Oią.</p>
-    <ul class="hero-practical"><li>Do 4 gości</li><li>Prywatne podgrzewane jacuzzi</li><li>Zacieniony taras z widokiem na Morze Egejskie</li></ul>
+    <ul class="hero-practical"><li>Dwa osobne apartamenty</li><li>W każdym własna kuchnia i salon</li></ul>
     <div class="hero-cta">
-      <a href="https://www.airbnb.com/rooms/45336428" class="btn btn-primary">Sprawdź dostępność na Airbnb</a>
+      <a href="#inside" class="btn btn-primary">Wybierz apartament</a>
       <a href="#book" class="btn btn-ghost">Informacje i kontakt</a>
     </div>
   </div>
   <span class="hero-scenery-note">Krajobraz Santorini</span>
 </header>
 
-<section class="facts">
-  <div class="wrap">
-    <div class="fact"><b>4</b><span>Gości</span></div>
-    <div class="fact"><b>1</b><span>Sypialnia · łoże queen</span></div>
-    <div class="fact"><b>2</b><span>Łazienki</span></div>
-    <div class="fact"><b>600 m</b><span>Do plaży</span></div>
-    <div class="fact"><b>24/7</b><span>Ciepłe jacuzzi</span></div>
-  </div>
-</section>
 
 <section class="spaces villa-interior" id="inside" aria-labelledby="inside-title">
   <div class="wrap">
-    <span class="eyebrow">Zobacz, co wynajmujesz</span>
-    <h2 id="inside-title">Wnętrze Sylvia’s Villa</h2>
-    <p class="lead" style="margin-top:12px">Prywatna willa dla maksymalnie 4 osób. Sypialnia dla dwojga, dodatkowe miejsca do spania w salonie i dwie osobne łazienki.</p>
-    <div class="interior-photos" role="group" aria-label="Zdjęcia wnętrza">
+    <span class="eyebrow">POBYT W IMEROVIGLI</span>
+    <h2 id="inside-title">Wybierz apartament</h2>
+    <p class="lead">Dwa osobne apartamenty. Każdy ma własną kuchnię i salon.</p>
+    <div class="unit-picker">
+      <article class="unit-card" id="sylvias-villa">
+        <h3>Sylvia’s Villa</h3>
+        <ul><li>Do 4 gości</li><li>Sypialnia z łóżkiem queen-size</li><li>Salon z dwiema rozkładanymi sofami</li><li>Dwie osobne łazienki i wyposażona kuchnia</li><li>Prywatne, podgrzewane jacuzzi</li></ul>
+        <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Sprawdź dostępność Sylvia’s Villa</a>
+      </article>
+      <article class="unit-card" id="second-apartment">
+        <h3>Drugi apartament</h3>
+        <p>O dostępność i szczegóły drugiego apartamentu zapytaj gospodarza.</p>
+        <a class="btn btn-ghost" href="#accommodation-contact">Zapytaj o drugi apartament</a>
+      </article>
+    </div>
+    <div class="unit-photos" id="inside-photos" role="region" aria-labelledby="inside-photos-title">
+      <h3 id="inside-photos-title">Zdjęcia wnętrza</h3>
+      <p>Te zdjęcia pokazują jeden z apartamentów. Przed rezerwacją poproś gospodarza o zdjęcia apartamentu, który Cię interesuje.</p>
+      <div class="interior-photos" role="group" aria-label="Zdjęcia wnętrza">
       <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" srcset="img/interior/m/salon.webp 540w, img/interior/salon.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 55vw, 680px" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure>
       <figure><a href="img/interior/dining.webp"><img src="img/interior/m/dining.webp" width="540" height="720" alt="Okrągły stół i krzesła w otwartej części dziennej" loading="lazy" decoding="async"></a><figcaption>Jadalnia</figcaption></figure>
       <figure><a href="img/interior/kitchen.webp"><img src="img/interior/m/kitchen.webp" width="540" height="720" alt="Białe szafki, piekarnik i ciemny blat" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure>
       <figure><a href="img/interior/seating.webp"><img src="img/interior/m/seating.webp" width="540" height="720" alt="Sofa i okno z widokiem na morze" loading="lazy" decoding="async"></a><figcaption>Strefa wypoczynku</figcaption></figure>
     </div>
-    <div class="interior-links">
-      <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Sprawdź dostępność na Airbnb</a>
     </div>
-    <ul class="interior-grid">
-      <li><h3>Sypialnia</h3><p>Łóżko queen-size i prywatna łazienka.</p></li>
-      <li><h3>Salon</h3><p>Dwie rozkładane sofy dla dwóch dodatkowych osób.</p></li>
-      <li><h3>Dwie łazienki</h3><p>Jedna przy sypialni, druga przy salonie.</p></li>
-      <li><h3>Kuchnia</h3><p>W pełni wyposażona, z miejscem do przygotowania posiłków.</p></li>
-      <li><h3>Taras i jacuzzi</h3><p>Prywatne, podgrzewane jacuzzi z widokiem na morze i wschód słońca.</p></li>
-    </ul>
   </div>
 </section>
 
@@ -432,6 +440,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <h2 class="rv d1">Twój kawałek <em>Santorini</em>, z dala od tłumów</h2>
       <p class="lead rv d2">Sylvia's Villa leży po spokojnej, wschodniej stronie Imerovigli, wioski nazywanej przez gości balkonem Santorini. Białe ściany, wulkaniczny kamień i granatowe okiennice. Z tarasu widać Morze Egejskie i stare wiatraki wyspy.</p>
       <p class="lead rv d2">Poranki zaczynają się w ciepłym jacuzzi, gdy słońce wschodzi nad morzem. Dzień należy do Ciebie: na plażę jest krótki spacer, do Firy i Oia krótka jazda.</p>
+      <p class="lead" style="font-size:.92rem;margin-top:12px">Szczegóły willi, wyposażenie i opinie poniżej dotyczą oferty Sylvia’s Villa.</p>
       <div class="sign rv d3"><div class="av">F</div><div><b style="color:var(--stone)">Fotios, Twój gospodarz</b><br>Superhost</div></div>
     </div>
   </div>
@@ -632,14 +641,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 <section class="book" id="book">
   <div class="wrap">
     <div>
-      <span class="eyebrow rv">Dostępność na Airbnb</span>
-      <h2 class="rv d1">Zaplanuj pobyt</h2>
-      <p class="rv d2" style="margin-top:18px;opacity:.85;max-width:44ch">Dostępne terminy, ceny i zasady rezerwacji znajdziesz na Airbnb.</p>
-      <a class="btn btn-primary" style="margin-top:24px" href="https://www.airbnb.com/rooms/45336428">Sprawdź terminy</a>
+      <span class="eyebrow rv">Sylvia’s Villa na Airbnb</span>
+      <h2 class="rv d1">Zarezerwuj Sylvia’s Villa</h2>
+      <p class="rv d2" style="margin-top:18px;opacity:.85;max-width:44ch">Terminy, ceny i zasady rezerwacji Sylvia’s Villa znajdziesz na Airbnb.</p>
+      <a class="btn btn-primary" style="margin-top:24px" href="https://www.airbnb.com/rooms/45336428">Sprawdź terminy Sylvia’s Villa</a>
     </div>
-    <div class="card rv d1">
+    <div class="card rv d1" id="accommodation-contact">
       <h3>Kontakt</h3>
-      <p class="sub">Jeśli masz ogólne pytanie, możesz napisać przez WhatsApp.</p>
+      <p class="sub">Zapytaj gospodarza na WhatsAppie o drugi apartament, zdjęcia wybranego wnętrza lub szczegóły pobytu.</p>
       <a class="btn btn-dark" href="https://wa.me/306909112806">Napisz na WhatsAppie</a>
     </div>
   </div>
@@ -661,13 +670,13 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 <footer>
   <div class="wrap">
     <div><a href="#top" class="logo" style="font-size:32px">Sylvia's Villa</a><p style="margin-top:12px;max-width:36ch">Prywatna willa cykladzka z ciepłym jacuzzi w Imerovigli na Santorini.</p></div>
-    <div><h4>Kontakt</h4><p><a href="https://wa.me/306909112806">WhatsApp</a><br><a href="https://www.airbnb.com/rooms/45336428">Dostępność na Airbnb</a></p></div>
+    <div><h4>Kontakt</h4><p><a href="https://wa.me/306909112806">WhatsApp</a><br><a href="https://www.airbnb.com/rooms/45336428">Sylvia’s Villa na Airbnb</a></p></div>
     <div><h4>Zobacz</h4><p><a href="#villa">Willa</a><br><a href="#gallery">Galeria</a><br><a href="#reviews">Opinie</a><br><a href="#location">Lokalizacja</a></p></div>
     <div class="legal"><span>Imerovigli, 847 00 Santorini, Greece</span><span>Nr rejestracji 00002053066</span></div>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="s1"><b>Sylvia's Villa</b><span>★ 4.95 · ciepłe jacuzzi · widok na morze</span></div><a href="https://www.airbnb.com/rooms/45336428" class="btn btn-primary">Sprawdź terminy</a></div>
+<div class="sticky" id="sticky"><div class="s1"><b>Sylvia's Villa</b><span>★ 4.95 · ciepłe jacuzzi · widok na morze</span></div><a href="https://www.airbnb.com/rooms/45336428" class="btn btn-primary">Sprawdź terminy Sylvia’s Villa</a></div>
 
 <div class="lb" id="lb"><button class="x" aria-label="Zamknij">×</button><button class="pv" aria-label="Poprzednie">‹</button><img id="lbImg" alt=""><button class="nx" aria-label="Następne">›</button><div class="cnt" id="lbCnt"></div></div>
 
