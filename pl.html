@@ -330,6 +330,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   .hero .hero-cta .btn{flex-basis:100%}
 }
 .hero-bg img{object-position:center 52%}@media(max-width:600px){.hero-bg img{object-position:58% center}}
+/* Villa essentials: visible without opening tabs */
+.villa-interior .interior-links{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:8px;margin-top:24px}
+.villa-interior .interior-links small{color:inherit;opacity:.82;font-size:.875rem}
+.villa-interior .interior-links a{box-sizing:border-box;max-width:100%;text-align:left;white-space:normal}
+.villa-interior .interior-grid{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.villa-interior .interior-grid li{border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:18px 20px;min-width:0}
+.villa-interior .interior-grid h3{margin:0 0 7px;font-size:clamp(22px,2.4vw,27px);line-height:1.15}
+.villa-interior .interior-grid p{margin:0;color:rgba(255,255,255,.85);font-size:15px;line-height:1.5}
+@media(max-width:800px){.villa-interior .interior-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.villa-interior .interior-grid{grid-template-columns:1fr;gap:9px}.villa-interior .interior-grid li{padding:14px 16px}.villa-interior .interior-links a{padding:12px 16px}}
 </style>
 </head>
 <body>
@@ -339,7 +349,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   <div class="wrap">
     <a href="#top" class="logo">Sylvia's Villa<small>Imerovigli · Santorini</small></a>
     <ul>
-      <li><a href="#villa">Willa</a></li>
+      <li><a href="#inside">Willa</a></li>
       <li><a href="#day">Twój dzień</a></li>
       <li><a href="#gallery">Galeria</a></li>
       <li><a href="#reviews">Opinie</a></li>
@@ -371,6 +381,25 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <div class="fact"><b>2</b><span>Łazienki</span></div>
     <div class="fact"><b>600 m</b><span>Do plaży</span></div>
     <div class="fact"><b>24/7</b><span>Ciepłe jacuzzi</span></div>
+  </div>
+</section>
+
+<section class="spaces villa-interior" id="inside" aria-labelledby="inside-title">
+  <div class="wrap">
+    <span class="eyebrow">Zobacz, co wynajmujesz</span>
+    <h2 id="inside-title">Wnętrze Sylvia’s Villa</h2>
+    <p class="lead" style="margin-top:12px">Prywatna willa dla maksymalnie 4 osób. Sypialnia dla dwojga, dodatkowe miejsca do spania w salonie i dwie osobne łazienki.</p>
+    <div class="interior-links">
+      <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Zobacz zdjęcia wnętrza na Airbnb</a>
+      <small>W ogłoszeniu wybierz „Pokaż wszystkie zdjęcia”.</small>
+    </div>
+    <ul class="interior-grid">
+      <li><h3>Sypialnia</h3><p>Łóżko queen-size i prywatna łazienka.</p></li>
+      <li><h3>Salon</h3><p>Dwie rozkładane sofy dla dwóch dodatkowych osób.</p></li>
+      <li><h3>Dwie łazienki</h3><p>Jedna przy sypialni, druga przy salonie.</p></li>
+      <li><h3>Kuchnia</h3><p>W pełni wyposażona, z miejscem do przygotowania posiłków.</p></li>
+      <li><h3>Taras i jacuzzi</h3><p>Prywatne, podgrzewane jacuzzi z widokiem na morze i wschód słońca.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -449,45 +478,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   </div>
 </section>
 
-<section class="spaces">
-  <div class="wrap">
-    <span class="eyebrow rv">W środku willi</span>
-    <h2 class="rv d1">Każde miejsce <em>przemyślane</em></h2>
-    <p class="lead rv d2" style="margin-top:18px">Dla par, rodzin i małych grup. Wszystko na jednym poziomie, z osobnym wejściem.</p>
-    <div class="tabs" role="tablist">
-      <button class="tab on" data-t="0">Taras i jacuzzi</button>
-      <button class="tab" data-t="1">Sypialnia</button>
-      <button class="tab" data-t="2">Salon</button>
-      <button class="tab" data-t="3">Kuchnia</button>
-      <button class="tab" data-t="4">Łazienki</button>
-    </div>
-    <div class="space on">
-      
-      <div><h3>Taras i jacuzzi</h3><p>Większość pobytu spędza się na zewnątrz, dlatego tam dbamy o wszystko najbardziej.</p>
-        <ul class="ticks"><li>Prywatne ciepłe jacuzzi, 24/7 przez cały rok</li><li>Zacieniony taras jadalny z widokiem na morze</li><li>Leżaki i kąciki wypoczynkowe</li><li>Jadalnia i meble na zewnątrz</li></ul></div>
-    </div>
-    <div class="space">
-      
-      <div><h3>Główna sypialnia</h3><p>Spokojny, jasny pokój z miękką pościelą i niebieskimi okiennicami na taras.</p>
-        <ul class="ticks"><li>Wygodne łoże queen-size</li><li>Własna łazienka</li><li>Klimatyzacja i ogrzewanie</li><li>Dodatkowe poduszki, koce i sejf</li></ul></div>
-    </div>
-    <div class="space">
-      
-      <div><h3>Salon</h3><p>Jasny, przestronny pokój. Dwie rozkładane sofy dla dwóch kolejnych osób.</p>
-        <ul class="ticks"><li>Dwie sofy do spania dla 3. i 4. osoby</li><li>Osobna łazienka</li><li>Stół, książki i szybkie Wi-Fi</li><li>Wyjście prosto na taras</li></ul></div>
-    </div>
-    <div class="space">
-      
-      <div><h3>Kuchnia</h3><p>Wyposażona na wszystko: od szybkiego espresso po długą grecką kolację.</p>
-        <ul class="ticks"><li>Kuchenka, piekarnik, lodówka i czajnik</li><li>Ekspres Nespresso i kawa</li><li>Naczynia, sztućce i kieliszki</li><li>Pralka i suszarka na pranie</li></ul></div>
-    </div>
-    <div class="space">
-      
-      <div><h3>Dwie łazienki</h3><p>Miękkie cykladzkie łuki, prysznice bez brodzika i łagodne światło. Jedna łazienka przy sypialni, druga przy salonie.</p>
-        <ul class="ticks"><li>Łazienka przy sypialni</li><li>Druga łazienka przy salonie</li><li>Suszarka, szampon, żel pod prysznic</li><li>Świeże ręczniki i pościel, sprzątanie</li></ul></div>
-    </div>
-  </div>
-</section>
+
 
 <section class="amen">
   <div class="wrap">
@@ -671,10 +662,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   lb.querySelector('.pv').onclick=()=>{idx=(idx-1+list.length)%list.length;show()};
   lb.addEventListener('click',e=>{if(e.target===lb)close()});
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')lb.querySelector('.nx').click();if(e.key==='ArrowLeft')lb.querySelector('.pv').click()});
-
-  // Tabs
-  const tabs=document.querySelectorAll('.tab'),spaces=document.querySelectorAll('.space');
-  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));spaces.forEach((s,i)=>s.classList.toggle('on',i==t.dataset.t))});
 
   // Nav + sticky bar
   const nav=document.getElementById('nav'),st=document.getElementById('sticky'),book=document.getElementById('book');
