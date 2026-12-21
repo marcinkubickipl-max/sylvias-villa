@@ -389,7 +389,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 .unit-card:target{outline:2px solid currentColor;outline-offset:3px}
 .unit-card>.unit-photos{width:100%;margin-top:24px}
 .unit-choice{min-height:44px}
-@media (max-width:480px){.hero-cta .unit-choice{flex:1 1 135px;min-width:0;padding-inline:8px;justify-content:center;text-align:center;white-space:normal}}
+.hero-cta .unit-choice{display:block;width:clamp(150px,22vw,230px);min-width:0;padding:0;white-space:normal;text-align:center;overflow:hidden;border-radius:0}
+.hero-cta .unit-choice img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:center}
+.hero-cta .unit-choice span{display:block;padding:9px 5px}
+.unit-card .sylvia-photos{width:100%;margin:12px 0 18px}
+.villa-interior .sylvia-photos .interior-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.villa-interior .sylvia-photos .interior-photos a{aspect-ratio:3/2}
+.villa-interior .sylvia-photos .interior-photos img{object-position:center}
+.villa-interior .sylvia-photos figure{margin:0;min-width:0}
+@media (max-width:680px){.hero-cta .unit-choice{flex:1 1 0;max-width:230px;padding:0}.villa-interior .sylvia-photos .interior-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
 @media(max-width:720px){.christina-rooms{grid-template-columns:1fr}}
 </style>
 </head>
@@ -418,8 +427,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
     <p class="hero-intro">Spokojny wypoczynek po wschodniej stronie Santorini, między Firą a Oią.</p>
     <ul class="hero-practical"><li>Dwa osobne apartamenty</li><li>W każdym własna kuchnia i salon</li></ul>
     <div class="hero-cta">
-      <a href="#sylvias-villa" class="btn btn-primary unit-choice">Sylvia’s Villa</a>
-      <a href="#christinas-villa" class="btn btn-ghost unit-choice">Christina’s Villa</a>
+      <a href="#sylvias-villa" class="btn btn-primary unit-choice"><img src="img/m/p34.jpg" alt="" width="900" height="600" decoding="async"><span>Sylvia’s Villa</span></a>
+      <a href="#christinas-villa" class="btn btn-ghost unit-choice"><img src="img/interior/m/salon.webp" alt="" width="540" height="720" decoding="async"><span>Christina’s Villa</span></a>
     </div>
   </div>
   <span class="hero-scenery-note">Krajobraz Santorini</span>
@@ -435,17 +444,22 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <article class="unit-card" id="sylvias-villa" aria-labelledby="sylvias-villa-title">
         <h3 id="sylvias-villa-title">Sylvia’s Villa</h3>
         <ul><li>Do 4 gości</li><li>Sypialnia z łóżkiem queen-size</li><li>Salon z dwiema rozkładanymi sofami</li><li>Dwie osobne łazienki</li><li>Wyposażona kuchnia</li><li>Prywatne, podgrzewane jacuzzi</li></ul>
-        <p>Zdjęcia salonu, kuchni, sypialni i łazienek Sylvia’s Villa są w ogłoszeniu Airbnb.</p>
-        <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Zdjęcia i dostępność · Sylvia’s Villa</a>
+        <div class="sylvia-photos"><div class="interior-photos" role="group" aria-labelledby="sylvias-villa-title">
+          <figure><a href="img/p34.jpg" aria-labelledby="sv-caption-0"><img src="img/m/p34.jpg" width="900" height="600" alt="Salon" loading="lazy" decoding="async"></a><figcaption id="sv-caption-0">Salon</figcaption></figure>
+          <figure><a href="img/p17.jpg" aria-labelledby="sv-caption-1"><img src="img/m/p17.jpg" width="900" height="600" alt="Sypialnia" loading="lazy" decoding="async"></a><figcaption id="sv-caption-1">Sypialnia</figcaption></figure>
+          <figure><a href="img/p38.jpg" aria-labelledby="sv-caption-2"><img src="img/m/p38.jpg" width="900" height="600" alt="Kuchnia" loading="lazy" decoding="async"></a><figcaption id="sv-caption-2">Kuchnia</figcaption></figure>
+          <figure><a href="img/p28.jpg" aria-labelledby="sv-caption-3"><img src="img/m/p28.jpg" width="900" height="600" alt="Łazienka" loading="lazy" decoding="async"></a><figcaption id="sv-caption-3">Łazienka</figcaption></figure>
+        </div></div>
+        <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Sprawdź dostępność · Sylvia’s Villa</a>
       </article>
       <article class="unit-card" id="christinas-villa" aria-labelledby="christinas-villa-title">
         <h3 id="christinas-villa-title">Christina’s Villa</h3>
         <ul><li>Do 5 gości</li><li>2 sypialnie</li><li>2 łazienki</li><li>Prywatny basen infinity</li><li>Salon i jadalnia</li><li>Wyposażona kuchnia</li></ul>
-        <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45480773">Zdjęcia i dostępność · Christina’s Villa</a>
+        <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45480773">Sprawdź dostępność · Christina’s Villa</a>
         <a class="room-link" href="#inside-photos">Zobacz wnętrza Christina’s Villa</a>
         <div class="unit-photos" id="inside-photos" role="region" aria-labelledby="inside-photos-title">
       <h3 id="inside-photos-title">Wnętrza Christina’s Villa</h3>
-      <p>Zobacz salon, jadalnię i kuchnię Christina’s Villa po odświeżeniu. Zdjęcia sypialni i łazienek są w ogłoszeniu na Airbnb.</p>
+      <p>Salon, jadalnia i kuchnia Christina’s Villa po odświeżeniu.</p>
       <div class="christina-rooms">
       <div class="christina-room christina-lounge">
         <h4 id="christina-lounge-title">Salon i jadalnia</h4>
@@ -460,7 +474,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
         </div>
       </div>
       </div>
-      <a class="room-link" href="https://www.airbnb.com/rooms/45480773">Zdjęcia sypialni i łazienek na Airbnb</a>
         </div>
       </article>
     </div>
