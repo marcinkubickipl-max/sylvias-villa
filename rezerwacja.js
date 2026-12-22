@@ -25,6 +25,33 @@
       demo: 'Sample: the booked days are not real yet.', prev: 'Previous month', next: 'Next month',
       msg: 'Hello! I would like to book {villa}: {ci} to {co} ({n} {nw}), {g} guests. Name: {name}'
     },
+    fr: {
+      title: 'Demande de réservation', villa: 'Villa', arrive: 'Arrivée', leave: 'Départ', guests: 'Voyageurs', name: 'Votre nom',
+      pick: 'Choisissez l’arrivée et le départ dans le calendrier.', pickOut: 'Choisissez maintenant le jour du départ.',
+      busy: 'Réservé', free: 'Disponible', sel: 'Vos dates', night1: 'nuit', nightN: 'nuits',
+      send: 'Envoyer la demande sur WhatsApp', conflict: 'Ces dates comprennent des jours réservés. Choisissez d’autres dates.',
+      note: 'Les disponibilités viennent d’Airbnb et sont mises à jour plusieurs fois par jour. L’hôte confirme chaque réservation.',
+      demo: 'Exemple : les jours réservés ne sont pas encore réels.', prev: 'Mois précédent', next: 'Mois suivant',
+      msg: 'Bonjour ! Je souhaite réserver {villa} : du {ci} au {co} ({n} {nw}), {g} voyageurs. Nom : {name}'
+    },
+    de: {
+      title: 'Buchungsanfrage', villa: 'Villa', arrive: 'Anreise', leave: 'Abreise', guests: 'Gäste', name: 'Ihr Name',
+      pick: 'Wählen Sie An- und Abreise im Kalender.', pickOut: 'Wählen Sie jetzt den Abreisetag.',
+      busy: 'Belegt', free: 'Frei', sel: 'Ihre Daten', night1: 'Nacht', nightN: 'Nächte',
+      send: 'Anfrage per WhatsApp senden', conflict: 'Dieser Zeitraum enthält belegte Tage. Bitte wählen Sie andere Daten.',
+      note: 'Die Verfügbarkeit stammt von Airbnb und wird mehrmals täglich aktualisiert. Der Gastgeber bestätigt jede Buchung.',
+      demo: 'Beispiel: Die belegten Tage sind noch nicht echt.', prev: 'Vorheriger Monat', next: 'Nächster Monat',
+      msg: 'Hallo! Ich möchte {villa} buchen: {ci} bis {co} ({n} {nw}), {g} Gäste. Name: {name}'
+    },
+    no: {
+      title: 'Bestillingsforespørsel', villa: 'Villa', arrive: 'Innsjekking', leave: 'Utsjekking', guests: 'Gjester', name: 'Navnet ditt',
+      pick: 'Velg innsjekking og utsjekking i kalenderen.', pickOut: 'Velg nå dagen for utsjekking.',
+      busy: 'Opptatt', free: 'Ledig', sel: 'Dine datoer', night1: 'natt', nightN: 'netter',
+      send: 'Send forespørsel på WhatsApp', conflict: 'Datoene inkluderer opptatte dager. Velg andre datoer.',
+      note: 'Tilgjengeligheten hentes fra Airbnb og oppdateres flere ganger om dagen. Verten bekrefter hver bestilling.',
+      demo: 'Eksempel: de opptatte dagene er ikke ekte ennå.', prev: 'Forrige måned', next: 'Neste måned',
+      msg: 'Hei! Jeg vil gjerne bestille {villa}: {ci} til {co} ({n} {nw}), {g} gjester. Navn: {name}'
+    },
     pl: {
       title: 'Zapytanie o rezerwację', villa: 'Willa', arrive: 'Przyjazd', leave: 'Wyjazd', guests: 'Goście', name: 'Twoje imię',
       pick: 'Wybierz przyjazd i wyjazd w kalendarzu.', pickOut: 'Teraz wybierz dzień wyjazdu.',

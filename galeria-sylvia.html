@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylvia’s Villa · Imerovigli, Santorini</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FAFCFF; --sand:#EAF3FC; --sand-2:#D2E4F6;
+  --aegean:#0E4A94; --aegean-2:#0A3570; --sea:#2E8BDB; --sky:#D9ECFF;
+  --ochre:#1F78D1; --ochre-2:#1560B0;
+  --stone:#14253A; --stone-2:#4B5E75; --line:rgba(14,74,148,.14);
+  --shadow:0 20px 60px -20px rgba(10,53,112,.35);
+  --serif:'Cormorant Garamond','EB Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--stone);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:50;background:rgba(250,252,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--aegean-2);text-decoration:none;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone-2);margin-top:4px}
+.back{display:inline-block;margin:28px 0 0;font-size:14px;font-weight:600;color:var(--aegean);text-decoration:none}
+.back:hover{text-decoration:underline}
+.head{padding:18px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--sea)}
+h1{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em;font-size:clamp(44px,6vw,80px);color:var(--aegean-2);margin:10px 0 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--stone-2);font-size:15px;list-style:none}
+.facts li:not(:last-child)::after{content:"·";margin-left:18px;color:var(--sea)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:var(--sans);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--ochre);color:#fff;box-shadow:0 10px 30px -8px rgba(31,120,209,.6)}
+.btn-line{background:transparent;color:var(--aegean);border:1px solid rgba(14,74,148,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--stone);border-radius:999px;padding:8px 15px;font:500 14px var(--sans);cursor:pointer}
+.chip span{color:var(--stone-2);margin-left:4px;font-size:12px}
+.chip.on{background:var(--aegean);border-color:var(--aegean);color:#fff}
+.chip.on span{color:rgba(255,255,255,.75)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding-bottom:30px}
+.grid figure{margin:0;overflow:hidden;background:var(--sand);aspect-ratio:4/3}
+.grid figure.hide{display:none}
+.grid a{display:block;cursor:zoom-in}
+.grid a{height:100%}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.grid a:hover img{transform:scale(1.03)}
+.grid a:focus-visible{outline:2px solid var(--aegean);outline-offset:2px}
+.also{border-top:1px solid var(--line);padding:30px 0 50px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.also a.next{font-family:var(--serif);font-size:30px;color:var(--aegean-2);text-decoration:none}
+.also a.next:hover{text-decoration:underline}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,26,58,.96);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:84vh;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:54px;height:54px;border-radius:50%;font-size:24px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
+.lb .cnt{position:absolute;bottom:22px;color:#fff;font-size:13px;letter-spacing:.2em;opacity:.7}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lb .pv,.lb .nx{top:auto;bottom:12px}.lb button{width:46px;height:46px}.acts .btn{flex:1 1 100%}}
+
+/* Przelacznik jezykow z flagami */
+.lang-sw{position:relative;font:600 12px var(--sans);letter-spacing:.06em}
+.lang-cur{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid rgba(255,255,255,.6);border-radius:999px;color:#fff;padding:7px 11px;font:inherit;cursor:pointer}
+.lang-sw .fl{display:inline-flex;width:20px;height:14px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none}
+.lang-sw .fl svg{width:100%;height:100%;display:block}
+.lang-cur .chev{opacity:.8;transition:transform .2s}
+.lang-sw.open .lang-cur .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:168px;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:6px;display:none;z-index:80;letter-spacing:0}
+.lang-sw.open .lang-menu{display:block}
+.lang-menu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--stone);text-decoration:none;font-size:14px;font-weight:500}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:var(--sand);outline:none}
+.lang-menu a.on{color:var(--aegean);font-weight:700}
+.nav.solid .lang-cur,.lang-sw.dark .lang-cur{border-color:rgba(14,74,148,.45);color:#0E4A94}
+@media(max-width:600px){.lang-cur{padding:6px 9px;gap:6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" data-home>Imerovigli Villas<small>Imerovigli · Santorini</small></a><div class="lang-sw dark"><button type="button" class="lang-cur" aria-haspopup="true" aria-expanded="false" aria-label="Language / Γλώσσα"><span class="fl"><svg viewBox="0 0 27 18" width="20" height="14" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg></span><span class="lc">ΕΛ</span><svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="lang-menu"><a href="?lang=el" data-l="el" hreflang="el" lang="el"><span class="fl"><svg viewBox="0 0 27 18" width="20" height="14" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg></span>Ελληνικά</a><a href="?lang=en" data-l="en" hreflang="en" lang="en"><span class="fl"><svg viewBox="0 0 60 30" width="20" height="14" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></span>English</a><a href="?lang=fr" data-l="fr" hreflang="fr" lang="fr"><span class="fl"><svg viewBox="0 0 3 2" width="20" height="14" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span>Français</a><a href="?lang=de" data-l="de" hreflang="de" lang="de"><span class="fl"><svg viewBox="0 0 5 3" width="20" height="14" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></span>Deutsch</a><a href="?lang=no" data-l="no" hreflang="nb" lang="nb"><span class="fl"><svg viewBox="0 0 22 16" width="20" height="14" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="22" height="16" fill="#BA0C2F"/><path d="M8 0v16M0 8h22" stroke="#fff" stroke-width="4"/><path d="M8 0v16M0 8h22" stroke="#00205B" stroke-width="2"/></svg></span>Norsk</a></div></div></div></header>
+<main class="wrap">
+  <a class="back" href="index.html#sylvias-villa" data-home data-t="back">← Πίσω στις βίλες</a>
+  <div class="head">
+    <span class="eyebrow" data-t="eyebrow">ΦΩΤΟΓΡΑΦΙΕΣ</span>
+    <h1>Sylvia’s Villa</h1>
+    <ul class="facts"><li data-t="g4">Έως 4 επισκέπτες</li><li data-t="tub">Ιδιωτικό θερμαινόμενο τζακούζι</li><li><span class="n">50</span> <span data-t="photos">φωτογραφίες</span></li></ul>
+    <div class="acts"><a class="btn btn-primary" href="index.html#rezerwacja-sylvia" data-home data-t="book">Αίτημα κράτησης</a><a class="btn btn-line" href="https://www.airbnb.com/rooms/45336428" data-t="airbnb">Δείτε στο Airbnb</a></div>
+  </div>
+  <div class="chips" role="group" data-ta="filters" aria-label="Κατηγορίες φωτογραφιών"><button type="button" class="chip on" data-c="all"><b data-t="all">Όλες</b><span>50</span></button><button type="button" class="chip" data-c="out"><b data-t="out_s">Βεράντα & τζακούζι</b><span>27</span></button><button type="button" class="chip" data-c="liv"><b data-t="liv">Καθιστικό & κουζίνα</b><span>10</span></button><button type="button" class="chip" data-c="bed"><b data-t="bed_s">Υπνοδωμάτιο</b><span>6</span></button><button type="button" class="chip" data-c="bath"><b data-t="bath">Μπάνια</b><span>7</span></button></div>
+  <div class="grid" id="grid">
+    <figure data-c="out"><a href="img/p48.jpg"><img src="img/m/p48.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="eager" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p03.jpg"><img src="img/m/p03.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="eager" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p04.jpg"><img src="img/m/p04.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="eager" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p02.jpg"><img src="img/m/p02.jpg" width="675" height="900" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="eager" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p05.jpg"><img src="img/m/p05.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="eager" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p15.jpg"><img src="img/m/p15.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="eager" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p43.jpg"><img src="img/m/p43.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p44.jpg"><img src="img/m/p44.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p45.jpg"><img src="img/m/p45.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p08.jpg"><img src="img/m/p08.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p12.jpg"><img src="img/m/p12.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p06.jpg"><img src="img/m/p06.jpg" width="675" height="900" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p11.jpg"><img src="img/m/p11.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p49.jpg"><img src="img/m/p49.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p46.jpg"><img src="img/m/p46.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p39.jpg"><img src="img/m/p39.jpg" width="900" height="674" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p37.jpg"><img src="img/m/p37.jpg" width="900" height="674" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p50.jpg"><img src="img/m/p50.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p51.jpg"><img src="img/m/p51.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p42.jpg"><img src="img/m/p42.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p41.jpg"><img src="img/m/p41.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p13.jpg"><img src="img/m/p13.jpg" width="900" height="900" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p09.jpg"><img src="img/m/p09.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p10.jpg"><img src="img/m/p10.jpg" width="900" height="600" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p07.jpg"><img src="img/m/p07.jpg" width="900" height="838" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p14.jpg"><img src="img/m/p14.jpg" width="900" height="900" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="out"><a href="img/p01.jpg"><img src="img/m/p01.jpg" width="900" height="665" alt="Βεράντα &amp; τζακούζι · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p34.jpg"><img src="img/m/p34.jpg" width="900" height="600" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p24.jpg"><img src="img/m/p24.jpg" width="900" height="600" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p32.jpg"><img src="img/m/p32.jpg" width="900" height="600" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p33.jpg"><img src="img/m/p33.jpg" width="900" height="600" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p38.jpg"><img src="img/m/p38.jpg" width="900" height="600" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p35.jpg"><img src="img/m/p35.jpg" width="599" height="900" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p36.jpg"><img src="img/m/p36.jpg" width="599" height="900" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p25.jpg"><img src="img/m/p25.jpg" width="599" height="900" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p26.jpg"><img src="img/m/p26.jpg" width="599" height="900" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="liv"><a href="img/p29.jpg"><img src="img/m/p29.jpg" width="900" height="900" alt="Καθιστικό &amp; κουζίνα · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bed"><a href="img/p17.jpg"><img src="img/m/p17.jpg" width="900" height="600" alt="Υπνοδωμάτιο · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bed"><a href="img/p20.jpg"><img src="img/m/p20.jpg" width="900" height="600" alt="Υπνοδωμάτιο · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bed"><a href="img/p19.jpg"><img src="img/m/p19.jpg" width="900" height="600" alt="Υπνοδωμάτιο · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bed"><a href="img/p18.jpg"><img src="img/m/p18.jpg" width="900" height="600" alt="Υπνοδωμάτιο · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bed"><a href="img/p16.jpg"><img src="img/m/p16.jpg" width="900" height="600" alt="Υπνοδωμάτιο · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bed"><a href="img/p21.jpg"><img src="img/m/p21.jpg" width="900" height="600" alt="Υπνοδωμάτιο · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bath"><a href="img/p28.jpg"><img src="img/m/p28.jpg" width="900" height="600" alt="Μπάνια · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bath"><a href="img/p27.jpg"><img src="img/m/p27.jpg" width="900" height="600" alt="Μπάνια · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bath"><a href="img/p31.jpg"><img src="img/m/p31.jpg" width="900" height="600" alt="Μπάνια · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bath"><a href="img/p30.jpg"><img src="img/m/p30.jpg" width="900" height="600" alt="Μπάνια · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bath"><a href="img/p22.jpg"><img src="img/m/p22.jpg" width="600" height="900" alt="Μπάνια · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bath"><a href="img/p23.jpg"><img src="img/m/p23.jpg" width="600" height="900" alt="Μπάνια · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+    <figure data-c="bath"><a href="img/p40.jpg"><img src="img/m/p40.jpg" width="900" height="600" alt="Μπάνια · Sylvia’s Villa" loading="lazy" decoding="async"></a></figure>
+  </div>
+  <div class="also"><span class="eyebrow" data-t="also">Δείτε επίσης</span><a class="next" href="galeria-christina.html">Christina’s Villa →</a></div>
+</main>
+<div class="lb" id="lb"><button class="x" data-ta="close" aria-label="Κλείσιμο">×</button><button class="pv" data-ta="prev" aria-label="Προηγούμενη">‹</button><img id="lbImg" alt=""><button class="nx" data-ta="next" aria-label="Επόμενη">›</button><div class="cnt" id="lbCnt"></div></div>
+<script>(function(){var F={"el": "<svg viewBox=\"0 0 27 18\" width=\"20\" height=\"14\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"27\" height=\"18\" fill=\"#0D5EAF\"/><path d=\"M0 3h27M0 7h27M0 11h27M0 15h27\" stroke=\"#fff\" stroke-width=\"2\"/><rect width=\"10\" height=\"10\" fill=\"#0D5EAF\"/><path d=\"M5 0v10M0 5h10\" stroke=\"#fff\" stroke-width=\"2\"/></svg>", "en": "<svg viewBox=\"0 0 60 30\" width=\"20\" height=\"14\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"60\" height=\"30\" fill=\"#012169\"/><path d=\"M0 0l60 30M60 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0 0l60 30M60 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2\"/><path d=\"M30 0v30M0 15h60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30 0v30M0 15h60\" stroke=\"#C8102E\" stroke-width=\"6\"/></svg>", "fr": "<svg viewBox=\"0 0 3 2\" width=\"20\" height=\"14\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"1\" height=\"2\" fill=\"#002654\"/><rect x=\"1\" width=\"1\" height=\"2\" fill=\"#fff\"/><rect x=\"2\" width=\"1\" height=\"2\" fill=\"#CE1126\"/></svg>", "de": "<svg viewBox=\"0 0 5 3\" width=\"20\" height=\"14\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"5\" height=\"1\" fill=\"#000\"/><rect y=\"1\" width=\"5\" height=\"1\" fill=\"#DD0000\"/><rect y=\"2\" width=\"5\" height=\"1\" fill=\"#FFCE00\"/></svg>", "no": "<svg viewBox=\"0 0 22 16\" width=\"20\" height=\"14\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"22\" height=\"16\" fill=\"#BA0C2F\"/><path d=\"M8 0v16M0 8h22\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M8 0v16M0 8h22\" stroke=\"#00205B\" stroke-width=\"2\"/></svg>"},C={"el": "ΕΛ", "en": "EN", "fr": "FR", "de": "DE", "no": "NO"};
+  [].forEach.call(document.querySelectorAll('.lang-sw'),function(w){var b=w.querySelector('.lang-cur');
+    b.addEventListener('click',function(e){e.stopPropagation();var o=w.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+    [].forEach.call(w.querySelectorAll('.lang-menu a'),function(a){a.addEventListener('click',function(ev){ev.preventDefault();w.classList.remove('open');b.setAttribute('aria-expanded','false');window.setLang(a.dataset.l,true)})});});
+  document.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.lang-sw.open'),function(w){w.classList.remove('open');w.querySelector('.lang-cur').setAttribute('aria-expanded','false')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')[].forEach.call(document.querySelectorAll('.lang-sw.open'),function(w){w.classList.remove('open')})});
+  window.svMarkLang=function(l){[].forEach.call(document.querySelectorAll('.lang-sw'),function(w){if(F[l]){w.querySelector('.lang-cur .fl').innerHTML=F[l];w.querySelector('.lang-cur .lc').textContent=C[l]}
+    [].forEach.call(w.querySelectorAll('.lang-menu a'),function(a){var on=a.dataset.l===l;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})};
+})();</script>
+<script>
+(function(){
+  var G={"eyebrow": {"el": "ΦΩΤΟΓΡΑΦΙΕΣ", "en": "PHOTO GALLERY", "fr": "GALERIE PHOTOS", "de": "FOTOGALERIE", "no": "BILDEGALLERI", "pl": "GALERIA ZDJĘĆ"}, "back": {"el": "← Πίσω στις βίλες", "en": "← Back to the villas", "fr": "← Retour aux villas", "de": "← Zurück zu den Villen", "no": "← Tilbake til villaene", "pl": "← Wróć do willi"}, "photos": {"el": "φωτογραφίες", "en": "photos", "fr": "photos", "de": "Fotos", "no": "bilder", "pl": "zdjęć"}, "all": {"el": "Όλες", "en": "All", "fr": "Toutes", "de": "Alle", "no": "Alle", "pl": "Wszystkie"}, "out_s": {"el": "Βεράντα & τζακούζι", "en": "Terrace & hot tub", "fr": "Terrasse & jacuzzi", "de": "Terrasse & Whirlpool", "no": "Terrasse & boblebad", "pl": "Taras i jacuzzi"}, "out_c": {"el": "Πισίνα & βεράντα", "en": "Pool & terrace", "fr": "Piscine & terrasse", "de": "Pool & Terrasse", "no": "Basseng & terrasse", "pl": "Basen i taras"}, "liv": {"el": "Καθιστικό & κουζίνα", "en": "Living room & kitchen", "fr": "Salon & cuisine", "de": "Wohnbereich & Küche", "no": "Stue & kjøkken", "pl": "Salon i kuchnia"}, "bed_s": {"el": "Υπνοδωμάτιο", "en": "Bedroom", "fr": "Chambre", "de": "Schlafzimmer", "no": "Soverom", "pl": "Sypialnia"}, "bed_c": {"el": "Υπνοδωμάτια", "en": "Bedrooms", "fr": "Chambres", "de": "Schlafzimmer", "no": "Soverom", "pl": "Sypialnie"}, "bath": {"el": "Μπάνια", "en": "Bathrooms", "fr": "Salles de bain", "de": "Bäder", "no": "Bad", "pl": "Łazienki"}, "book": {"el": "Αίτημα κράτησης", "en": "Booking request", "fr": "Demande de réservation", "de": "Buchungsanfrage", "no": "Bestillingsforespørsel", "pl": "Zapytaj o termin"}, "airbnb": {"el": "Δείτε στο Airbnb", "en": "View on Airbnb", "fr": "Voir sur Airbnb", "de": "Auf Airbnb ansehen", "no": "Se på Airbnb", "pl": "Zobacz na Airbnb"}, "also": {"el": "Δείτε επίσης", "en": "See also", "fr": "Voir aussi", "de": "Siehe auch", "no": "Se også", "pl": "Zobacz też"}, "g4": {"el": "Έως 4 επισκέπτες", "en": "Up to 4 guests", "fr": "Jusqu’à 4 personnes", "de": "Bis zu 4 Gäste", "no": "Opptil 4 gjester", "pl": "Do 4 gości"}, "g5": {"el": "Έως 5 επισκέπτες", "en": "Up to 5 guests", "fr": "Jusqu’à 5 personnes", "de": "Bis zu 5 Gäste", "no": "Opptil 5 gjester", "pl": "Do 5 gości"}, "tub": {"el": "Ιδιωτικό θερμαινόμενο τζακούζι", "en": "Private heated hot tub", "fr": "Jacuzzi privé chauffé", "de": "Privater beheizter Whirlpool", "no": "Privat oppvarmet boblebad", "pl": "Prywatne, podgrzewane jacuzzi"}, "pool": {"el": "Ιδιωτική πισίνα υπερχείλισης", "en": "Private infinity pool", "fr": "Piscine à débordement privée", "de": "Privater Infinity-Pool", "no": "Privat infinitybasseng", "pl": "Prywatny basen infinity"}, "close": {"el": "Κλείσιμο", "en": "Close", "fr": "Fermer", "de": "Schließen", "no": "Lukk", "pl": "Zamknij"}, "prev": {"el": "Προηγούμενη", "en": "Previous", "fr": "Précédente", "de": "Zurück", "no": "Forrige", "pl": "Poprzednie"}, "next": {"el": "Επόμενη", "en": "Next", "fr": "Suivante", "de": "Weiter", "no": "Neste", "pl": "Następne"}, "filters": {"el": "Κατηγορίες φωτογραφιών", "en": "Photo categories", "fr": "Catégories de photos", "de": "Fotokategorien", "no": "Bildekategorier", "pl": "Kategorie zdjęć"}}, CK={"out": "out_s", "liv": "liv", "bed": "bed_s", "bath": "bath"}, NAME="Sylvia’s Villa";
+  var grid=document.getElementById('grid');
+  function setLang(l,push){
+    if(!G.all[l])l='el';
+    document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=G[e.dataset.t][l]});
+    [].forEach.call(document.querySelectorAll('[data-ta]'),function(e){e.setAttribute('aria-label',G[e.dataset.ta][l])});
+    [].forEach.call(grid.querySelectorAll('figure'),function(f){f.querySelector('img').alt=G[CK[f.dataset.c]][l]+' · '+NAME});
+    [].forEach.call(document.querySelectorAll('[data-home]'),function(a){var h=a.getAttribute('href'),i=h.indexOf('#'),base=(i<0?h:h.slice(0,i)).split('?')[0],hash=i<0?'':h.slice(i);a.setAttribute('href',base+(l==='el'?'':'?lang='+l)+hash)});
+    [].forEach.call(document.querySelectorAll('.also a.next'),function(a){a.setAttribute('href',a.getAttribute('href').split('?')[0]+(l==='el'?'':'?lang='+l))});
+    if(window.svMarkLang)svMarkLang(l);
+    try{if(l!=='pl')localStorage.setItem('sv-lang',l)}catch(e){}
+    if(push){try{var u=new URL(location.href);if(l==='el')u.searchParams.delete('lang');else u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}
+  }
+  window.setLang=setLang;
+  var q=null;try{q=new URL(location.href).searchParams.get('lang')}catch(e){}
+  var saved=null;try{saved=localStorage.getItem('sv-lang')}catch(e){}
+  setLang(q||saved||'el',false);
+
+  // filtry
+  [].forEach.call(document.querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===b)});
+    [].forEach.call(grid.querySelectorAll('figure'),function(f){f.classList.toggle('hide',b.dataset.c!=='all'&&f.dataset.c!==b.dataset.c)});
+  })});
+
+  // podglad zdjec
+  var lb=document.getElementById('lb'),im=document.getElementById('lbImg'),cnt=document.getElementById('lbCnt'),list=[],idx=0,back=null;
+  function show(){im.src=list[idx].href;im.alt=list[idx].querySelector('img').alt;cnt.textContent=(idx+1)+' / '+list.length}
+  function close(){lb.classList.remove('on');document.body.style.overflow='';if(back)back.focus()}
+  grid.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+    list=[].slice.call(grid.querySelectorAll('figure:not(.hide) a'));idx=list.indexOf(a);back=a;show();lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus()});
+  lb.querySelector('.x').onclick=close;
+  lb.querySelector('.nx').onclick=function(){idx=(idx+1)%list.length;show()};
+  lb.querySelector('.pv').onclick=function(){idx=(idx-1+list.length)%list.length;show()};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')lb.querySelector('.nx').click();if(e.key==='ArrowLeft')lb.querySelector('.pv').click()});
+  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)lb.querySelector(dx<0?'.nx':'.pv').click();sx=null});
+})();
+</script>
+</body>
+</html>
