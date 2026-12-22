@@ -1,0 +1,5 @@
+{
+  "_opis": "Rezerwacje potwierdzone przez gospodarza, ktore przyszly ze strony (WhatsApp). Wpisz daty: od = przyjazd, do = wyjazd. Bez imion i danych gosci, ten plik jest publiczny. Automat zrobi z nich kalendarz dla Airbnb (kalendarz/sylvia.ics, kalendarz/christina.ics).",
+  "sylvia": [],
+  "christina": []
+}

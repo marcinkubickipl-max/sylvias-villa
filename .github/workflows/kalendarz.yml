@@ -1,0 +1,26 @@
+name: Kalendarz Airbnb
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['rezerwacje-strona.json']
+permissions:
+  contents: write
+concurrency: kalendarz
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz kalendarze i zapisz zajete dni
+        env:
+          AIRBNB_ICAL_SYLVIA: ${{ secrets.AIRBNB_ICAL_SYLVIA }}
+          AIRBNB_ICAL_CHRISTINA: ${{ secrets.AIRBNB_ICAL_CHRISTINA }}
+        run: python3 skrypty/kalendarz.py
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "kalendarz-bot"
+          git config user.email "kalendarz-bot@users.noreply.github.com"
+          git add availability.js kalendarz/
+          git diff --cached --quiet || (git commit -m "Aktualizacja kalendarza" && git push)

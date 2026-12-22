@@ -396,6 +396,22 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 @media (max-width:680px){.villa-interior .sylvia-photos .interior-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
 @media(max-width:720px){.christina-rooms{grid-template-columns:1fr}}
+
+/* Galerie willi: jeden wspolny uklad dla obu apartamentow */
+.villa-interior .interior-photos.villa-mosaic{width:100%;align-self:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(150px,16vw,220px));height:auto;gap:10px;margin:20px 0 22px}
+.villa-interior .interior-photos.villa-mosaic figure{position:relative;margin:0;min-width:0;min-height:0;display:block;grid-row:auto;grid-column:auto}
+.villa-interior .interior-photos.villa-mosaic figure:first-child{grid-column:span 2;grid-row:span 2}
+.villa-interior .interior-photos.villa-mosaic a,.villa-interior .interior-photos.villa-mosaic figure:first-child a,.villa-interior .interior-photos.villa-mosaic figure:not(:first-child) a{display:block;width:100%;height:100%;aspect-ratio:auto;overflow:hidden}
+.villa-interior .interior-photos.villa-mosaic img,.villa-interior .interior-photos.villa-mosaic figure:first-child img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease}
+.villa-interior .interior-photos.villa-mosaic a:hover img{transform:scale(1.03)}
+.villa-interior .interior-photos.villa-mosaic figcaption{position:absolute;left:10px;bottom:10px;margin:0;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#0A3570;font-size:12px;font-weight:600;line-height:1.4;pointer-events:none;overflow-wrap:normal}
+@media(max-width:680px){
+  .villa-interior .interior-photos.villa-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:8px}
+  .villa-interior .interior-photos.villa-mosaic figure:first-child{grid-column:1/-1;grid-row:auto}
+  .villa-interior .interior-photos.villa-mosaic a,.villa-interior .interior-photos.villa-mosaic figure:not(:first-child) a{aspect-ratio:1/1;height:auto}
+  .villa-interior .interior-photos.villa-mosaic figure:first-child a{aspect-ratio:16/10;height:auto}
+}
+.book #sv-booking{grid-column:1/-1;min-width:0}.book #sv-booking .sv-bk{margin-top:0}.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.unit-card .unit-actions a.btn{margin-top:0}
 </style>
 </head>
 <body>
@@ -436,36 +452,26 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <article class="unit-card" id="sylvias-villa" aria-labelledby="sylvias-villa-title">
         <h3 id="sylvias-villa-title">Sylvia’s Villa</h3>
         <ul><li>Do 4 gości</li><li>Sypialnia z łóżkiem queen-size</li><li>Salon z dwiema rozkładanymi sofami</li><li>Dwie osobne łazienki</li><li>Wyposażona kuchnia</li><li>Prywatne, podgrzewane jacuzzi</li></ul>
-        <div class="sylvia-photos"><div class="interior-photos" role="group" aria-labelledby="sylvias-villa-title">
-          <figure><a href="img/p34.jpg" aria-labelledby="sv-caption-0"><img src="img/m/p34.jpg" width="900" height="600" alt="Salon" loading="lazy" decoding="async"></a><figcaption id="sv-caption-0">Salon</figcaption></figure>
-          <figure><a href="img/p17.jpg" aria-labelledby="sv-caption-1"><img src="img/m/p17.jpg" width="900" height="600" alt="Sypialnia" loading="lazy" decoding="async"></a><figcaption id="sv-caption-1">Sypialnia</figcaption></figure>
-          <figure><a href="img/p38.jpg" aria-labelledby="sv-caption-2"><img src="img/m/p38.jpg" width="900" height="600" alt="Kuchnia" loading="lazy" decoding="async"></a><figcaption id="sv-caption-2">Kuchnia</figcaption></figure>
-          <figure><a href="img/p28.jpg" aria-labelledby="sv-caption-3"><img src="img/m/p28.jpg" width="900" height="600" alt="Łazienka" loading="lazy" decoding="async"></a><figcaption id="sv-caption-3">Łazienka</figcaption></figure>
-        </div></div>
-        <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Sprawdź dostępność · Sylvia’s Villa</a>
+        <div class="interior-photos villa-mosaic" role="group" aria-labelledby="sylvias-villa-title">
+          <figure><a href="img/p48.jpg"><img src="img/m/p48.jpg" width="900" height="600" alt="Prywatne, podgrzewane jacuzzi na tarasie" loading="lazy" decoding="async"></a><figcaption>Jacuzzi</figcaption></figure>
+          <figure><a href="img/p34.jpg"><img src="img/m/p34.jpg" width="900" height="600" alt="Salon" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure>
+          <figure><a href="img/p17.jpg"><img src="img/m/p17.jpg" width="900" height="600" alt="Sypialnia" loading="lazy" decoding="async"></a><figcaption>Sypialnia</figcaption></figure>
+          <figure><a href="img/p38.jpg"><img src="img/m/p38.jpg" width="900" height="600" alt="Kuchnia" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure>
+          <figure><a href="img/p28.jpg"><img src="img/m/p28.jpg" width="900" height="600" alt="Łazienka" loading="lazy" decoding="async"></a><figcaption>Łazienka</figcaption></figure>
+        </div>
+        <div class="unit-actions"><a class="btn btn-primary" href="#rezerwacja-sylvia">Zapytaj o termin</a><a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428">Sprawdź dostępność · Sylvia’s Villa</a></div>
       </article>
       <article class="unit-card" id="christinas-villa" aria-labelledby="christinas-villa-title">
         <h3 id="christinas-villa-title">Christina’s Villa</h3>
         <ul><li>Do 5 gości</li><li>2 sypialnie</li><li>2 łazienki</li><li>Prywatny basen infinity</li><li>Salon i jadalnia</li><li>Wyposażona kuchnia</li></ul>
-        <a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45480773">Sprawdź dostępność · Christina’s Villa</a>
-        <div class="unit-photos" id="inside-photos" role="region" aria-labelledby="inside-photos-title">
-      <h3 id="inside-photos-title">Wnętrza Christina’s Villa</h3>
-      <p>Salon, jadalnia i kuchnia Christina’s Villa po odświeżeniu.</p>
-      <div class="christina-rooms">
-      <div class="christina-room christina-lounge">
-        <h4 id="christina-lounge-title">Salon i jadalnia</h4>
-        <div class="interior-photos" role="group" aria-labelledby="christina-lounge-title">
-          <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" srcset="img/interior/m/salon.webp 540w, img/interior/salon.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 55vw, 680px" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure><figure><a href="img/interior/dining.webp"><img src="img/interior/m/dining.webp" width="540" height="720" alt="Okrągły stół i krzesła w otwartej części dziennej" loading="lazy" decoding="async"></a><figcaption>Jadalnia</figcaption></figure><figure><a href="img/interior/seating.webp"><img src="img/interior/m/seating.webp" width="540" height="720" alt="Sofa i okno z widokiem na morze" loading="lazy" decoding="async"></a><figcaption>Strefa wypoczynku</figcaption></figure>
+        <div class="interior-photos villa-mosaic" id="inside-photos" role="group" aria-labelledby="christinas-villa-title">
+          <figure><a href="img/interior/salon.webp"><img src="img/interior/m/salon.webp" width="540" height="720" alt="Jasna narożna sofa i drewniany stolik" loading="lazy" decoding="async"></a><figcaption>Salon</figcaption></figure>
+          <figure><a href="img/interior/dining.webp"><img src="img/interior/m/dining.webp" width="540" height="720" alt="Okrągły stół i krzesła w otwartej części dziennej" loading="lazy" decoding="async"></a><figcaption>Jadalnia</figcaption></figure>
+          <figure><a href="img/interior/seating.webp"><img src="img/interior/m/seating.webp" width="540" height="720" alt="Sofa i okno z widokiem na morze" loading="lazy" decoding="async"></a><figcaption>Strefa wypoczynku</figcaption></figure>
+          <figure><a href="img/interior/kitchen.webp"><img src="img/interior/m/kitchen.webp" width="540" height="720" alt="Białe szafki, piekarnik i ciemny blat" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure>
+          <figure><a href="img/interior/kitchen-sink.webp"><img src="img/interior/m/kitchen-sink.webp" width="540" height="720" alt="Zbliżenie białej kuchni, piekarnika i okna nad zlewem" loading="lazy" decoding="async"></a><figcaption>Kuchnia i zlew</figcaption></figure>
         </div>
-      </div>
-      <div class="christina-room christina-kitchen">
-        <h4 id="christina-kitchen-title">Kuchnia</h4>
-        <div class="interior-photos" role="group" aria-labelledby="christina-kitchen-title">
-          <figure><a href="img/interior/kitchen.webp"><img src="img/interior/m/kitchen.webp" width="540" height="720" alt="Białe szafki, piekarnik i ciemny blat" loading="lazy" decoding="async"></a><figcaption>Kuchnia</figcaption></figure><figure><a href="img/interior/kitchen-sink.webp"><img src="img/interior/m/kitchen-sink.webp" width="540" height="720" alt="Zbliżenie białej kuchni, piekarnika i okna nad zlewem" loading="lazy" decoding="async"></a><figcaption>Kuchnia i zlew</figcaption></figure>
-        </div>
-      </div>
-      </div>
-        </div>
+        <div class="unit-actions"><a class="btn btn-primary" href="#rezerwacja-christina">Zapytaj o termin</a><a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45480773">Sprawdź dostępność · Christina’s Villa</a></div>
       </article>
     </div>
   </div>
@@ -691,6 +697,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       <p class="sub">Jeśli masz pytanie o konkretną willę albo chcesz potwierdzić jej zdjęcia, napisz na WhatsAppie do gospodarza.</p>
       <a class="btn btn-dark" href="https://wa.me/306909112806">Napisz na WhatsAppie</a>
     </div>
+    <div id="sv-booking"></div>
   </div>
 </section>
 
@@ -755,5 +762,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 
 })();
 </script>
+<script src="availability.js"></script>
+<script src="rezerwacja.js"></script>
 </body>
 </html>
