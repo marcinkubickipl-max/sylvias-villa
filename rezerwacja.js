@@ -3,8 +3,8 @@
 (function () {
   var HOST_WA = '306909112806';
   var VILLAS = {
-    sylvia: { name: 'Sylvia’s Villa', max: 4 },
-    christina: { name: 'Christina’s Villa', max: 5 }
+    sylvia: { name: 'Sylvia’s Villa', max: 4, airbnb: 'https://www.airbnb.com/rooms/45336428' },
+    christina: { name: 'Christina’s Villa', max: 5, airbnb: 'https://www.airbnb.com/rooms/45480773' }
   };
   var T = {
     el: {
@@ -91,6 +91,9 @@
     '.sv-bk .sv-info{margin:14px 0 0;font-size:14px;min-height:1.4em;color:#0A3570}' +
     '.sv-bk .sv-info.err{color:#B42318}' +
     '.sv-bk .sv-send{margin-top:14px;width:100%;border:0;background:#1F78D1;color:#fff;padding:15px 18px;font:700 16px Manrope,sans-serif;cursor:pointer}' +
+    '.sv-bk .sv-fallback{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}' +
+    '.sv-bk .sv-fallback a{font-weight:700;color:#0A3570}' +
+    '.sv-bk .sv-fallback .sv-send{width:auto;margin:0;text-decoration:none;background:#0E4A94;color:white}' +
     '.sv-bk .sv-send:disabled{background:#AFC4DC;cursor:default}' +
     '.sv-bk .sv-note{font-size:13px;color:#4B5E75;margin:12px 0 0}' +
     '.book #sv-booking .sv-bk{max-width:920px;margin:8px auto 0}' +
@@ -98,19 +101,67 @@
     '.sv-bk select{background:#FAFCFF url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%230E4A94%27 stroke-width=%272%27/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px}' +
     '@media(max-width:700px){.sv-bk .sv-months{grid-template-columns:1fr}.sv-bk .sv-month+.sv-month{display:none}.sv-bk .sv-row{grid-template-columns:1fr 1fr}}';
 
+  var fallbackCopy = {
+    "el": [
+      "Δείτε τις διαθέσιμες ημερομηνίες στο Airbnb ή ρωτήστε τον οικοδεσπότη στο WhatsApp.",
+      "Δείτε ημερομηνίες στο Airbnb",
+      "Ρωτήστε στο WhatsApp"
+    ],
+    "en": [
+      "Check available dates on Airbnb or ask the host on WhatsApp.",
+      "Check dates on Airbnb",
+      "Ask on WhatsApp"
+    ],
+    "fr": [
+      "Consultez les dates disponibles sur Airbnb ou contactez votre hôte sur WhatsApp.",
+      "Voir les dates sur Airbnb",
+      "Écrire sur WhatsApp"
+    ],
+    "de": [
+      "Prüfen Sie die verfügbaren Termine auf Airbnb oder fragen Sie den Gastgeber per WhatsApp.",
+      "Termine auf Airbnb prüfen",
+      "Per WhatsApp fragen"
+    ],
+    "no": [
+      "Sjekk ledige datoer på Airbnb eller spør verten på WhatsApp.",
+      "Sjekk datoer på Airbnb",
+      "Spør på WhatsApp"
+    ],
+    "pl": [
+      "Sprawdź wolne terminy na Airbnb lub zapytaj gospodarza na WhatsAppie.",
+      "Sprawdź terminy na Airbnb",
+      "Zapytaj na WhatsAppie"
+    ]
+  };
+
   var host = document.getElementById('sv-booking');
   if (!host) return;
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
-  var A = window.SV_AVAIL || { villas: {} };
+  var A = window.SV_AVAIL;
   var DAY = 864e5;
   var today = new Date(); var T0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   var iso = function (t) { return new Date(t).toISOString().slice(0, 10); };
   var parse = function (s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
   var busySets = {};
+  var lastSync = Date.parse(A && A.updated);
+  var now = Date.now();
+  // Older exports use a UTC date without a time.
+  var fresh = A && A.demo === false && lastSync <= now && now - lastSync < 2 * DAY;
+
   Object.keys(VILLAS).forEach(function (k) {
+    var ranges = fresh && A.villas && A.villas[k];
+    if (!Array.isArray(ranges)) return;
+    var valid = ranges.every(function (r) {
+      return Array.isArray(r) && r.length === 2 && r.every(function (d) {
+        return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(parse(d)) && iso(parse(d)) === d;
+      }) && parse(r[0]) < parse(r[1]) && parse(r[1]) - parse(r[0]) <= 3660 * DAY;
+    });
+    if (!valid) return;
     var set = {};
-    (A.villas[k] || []).forEach(function (r) { for (var t = parse(r[0]); t < parse(r[1]); t += DAY) set[iso(t)] = 1; });
+    ranges.forEach(function (r) {
+      for (var t = Math.max(T0, parse(r[0])); t < parse(r[1]); t += DAY) set[iso(t)] = 1;
+    });
     busySets[k] = set;
   });
 
@@ -158,8 +209,17 @@
     var opts = ''; for (var g = 1; g <= v.max; g++) opts += '<option' + (g === Math.min(prevG, v.max) ? ' selected' : '') + '>' + g + '</option>';
     var info = S.err ? '<p class="sv-info err">' + S.err + '</p>' :
       '<p class="sv-info">' + (n ? t('sel') + ': ' + fmt(S.ci) + ' – ' + fmt(S.co) + ' · ' + n + ' ' + nightWord(n) : (S.ci ? t('pickOut') : t('pick'))) + '</p>';
-    host.innerHTML = '<div class="sv-bk"><h3>' + t('title') + '</h3>' + (A.demo ? '<p class="sv-demo">' + t('demo') + '</p>' : '') +
-      '<div class="sv-villas" role="group" aria-label="' + t('villa') + '">' + Object.keys(VILLAS).map(function (k) { return '<button type="button" data-v="' + k + '" class="' + (k === S.villa ? 'on' : '') + '" aria-pressed="' + (k === S.villa) + '">' + VILLAS[k].name + '</button>'; }).join('') + '</div>' +
+    var heading = '<div class="sv-bk"><h3>' + t('title') + '</h3>' +
+      '<div class="sv-villas" role="group" aria-label="' + t('villa') + '">' + Object.keys(VILLAS).map(function (k) { return '<button type="button" data-v="' + k + '" class="' + (k === S.villa ? 'on' : '') + '" aria-pressed="' + (k === S.villa) + '">' + VILLAS[k].name + '</button>'; }).join('') + '</div>';
+    if (!busySets[S.villa]) {
+      var copy = fallbackCopy[lang()];
+      host.innerHTML = heading + '<p class="sv-note">' + copy[0] + '</p>' +
+        '<div class="sv-fallback"><a class="sv-send" href="' + v.airbnb + '">' + copy[1] + '</a>' +
+        '<a href="https://wa.me/' + HOST_WA + '">' + copy[2] + '</a></div></div>';
+      return;
+    }
+
+    host.innerHTML = heading +
       '<div class="sv-cal-head"><button type="button" data-m="-1" aria-label="' + t('prev') + '"' + (S.month <= Date.UTC(today.getFullYear(), today.getMonth(), 1) ? ' disabled' : '') + '>‹</button><button type="button" data-m="1" aria-label="' + t('next') + '">›</button></div>' +
       '<div class="sv-months">' + monthHTML(S.month) + monthHTML(addMonths(S.month, 1)) + '</div>' +
       '<div class="sv-legend"><span><i style="background:#EAF3FC"></i>' + t('free') + '</span><span><i style="background:#F1F1F1"></i>' + t('busy') + '</span><span><i style="background:#0E4A94"></i>' + t('sel') + '</span></div>' +
@@ -172,6 +232,7 @@
   host.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.v) { S.villa = b.dataset.v; S.ci = S.co = null; S.err = ''; render(); return; }
+    if (!busySets[S.villa]) return;
     if (b.dataset.m) { S.month = addMonths(S.month, +b.dataset.m); render(); return; }
     if (b.dataset.d) {
       var d = +b.dataset.d; S.err = '';
@@ -188,9 +249,23 @@
       window.open('https://wa.me/' + HOST_WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
   });
-  // wybor willi z innych miejsc strony: link z #rezerwacja-sylvia / #rezerwacja-christina
-  function fromHash() { var m = location.hash.match(/^#rezerwacja-(sylvia|christina)$/); if (m) { S.villa = m[1]; S.ci = S.co = null; render(); host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  function fromHash() {
+    var match = location.hash.match(/^#rezerwacja-(sylvia|christina)$/);
+    if (!match) return;
+    S.villa = match[1];
+    S.ci = S.co = null;
+    S.err = '';
+    render();
+    var nav = document.querySelector('.nav');
+    var offset = nav ? Math.ceil(nav.getBoundingClientRect().bottom) : 0;
+    host.style.scrollMarginTop = (offset + 12) + 'px';
+    host.scrollIntoView({ block: 'start' });
+  }
   addEventListener('hashchange', fromHash);
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="#rezerwacja-"]');
+    if (link && link.hash === location.hash) fromHash();
+  });
   document.addEventListener('langchange', function () { S.err = ''; render(); });
   render(); fromHash();
 })();
