@@ -1,2 +1,7 @@
-User-agent: *
+User-agent: GPTBot
 Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://christina-sylvia-villas-santorini.com/sitemap.xml
