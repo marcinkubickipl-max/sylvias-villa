@@ -120,7 +120,10 @@
         <label><span data-label="email"></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
         <label class="inquiry-wide"><span data-label="message"></span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
         <input type="text" name="website" hidden autocomplete="off" tabindex="-1">
-        <p class="inquiry-wide inquiry-privacy" data-label="privacy"></p>
+        <div class="inquiry-wide inquiry-privacy">
+          <p data-inquiry-notice>Sending an inquiry does not reserve the villa or create a payment obligation.</p>
+          <p><span data-label="privacy"></span> <a href="/privacy" data-privacy-link>Privacy</a></p>
+        </div>
         <div class="inquiry-wide"><button type="submit" class="btn btn-primary" data-label="submit"></button>
         <p class="inquiry-status" role="status" hidden></p></div>
       </form>
