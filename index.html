@@ -409,7 +409,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   .villa-interior .interior-photos.villa-mosaic a,.villa-interior .interior-photos.villa-mosaic figure:not(:first-child) a{aspect-ratio:1/1;height:auto}
   .villa-interior .interior-photos.villa-mosaic figure:first-child a{aspect-ratio:16/10;height:auto}
 }
-.book #sv-booking{grid-column:1/-1;min-width:0}.book #sv-booking .sv-bk{margin-top:0}.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.unit-card .unit-actions a.btn{margin-top:0}
+.book #sv-booking{min-width:0}.book #sv-booking .sv-bk{margin-top:0}.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.unit-card .unit-actions a.btn{margin-top:0}
 
 /* Przelacznik jezykow z flagami */
 .lang-sw{position:relative;font:600 12px var(--sans);letter-spacing:.06em}
@@ -437,6 +437,20 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 }
 .host-contacts{display:grid;gap:6px;list-style:none;padding:0;margin:0 0 18px;font-size:15px;overflow-wrap:anywhere}
 .host-contacts a{color:inherit;text-underline-offset:3px}
+
+#sv-booking{scroll-margin-top:110px}
+.inquiry-card{padding:clamp(18px,4vw,36px);background:#fff;color:#14253a;border-radius:20px;text-align:left}
+.inquiry-card h3{margin:0 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.15}
+.inquiry-card>p{margin:0 0 20px}
+.inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.inquiry-form label{display:grid;gap:6px;min-width:0;font-size:14px;font-weight:600}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid #aebfd2;border-radius:8px;background:#fff;color:#14253a;font:inherit;min-height:44px}
+.inquiry-form textarea{resize:vertical}
+.inquiry-wide{grid-column:1/-1}
+.inquiry-privacy,.inquiry-status{font-size:14px;margin:0}
+.inquiry-status:not([hidden]){margin-top:12px}
+.inquiry-form button:disabled{opacity:.65;cursor:wait}
+@media(max-width:420px){.inquiry-form{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://christina-sylvia-villas-santorini.com/">
 <meta property="og:type" content="website">
@@ -498,7 +512,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
           <figure><a href="img/p28.jpg"><img src="img/m/p28.jpg" width="900" height="600" alt="Μπάνιο" data-i="338" loading="lazy" decoding="async"></a><figcaption data-i="334">Μπάνιο</figcaption></figure>
         </div>
         <a class="villa-all" href="galeria-sylvia.html" data-i="904">Όλες οι φωτογραφίες (50)</a>
-        <div class="unit-actions"><a class="btn btn-primary" href="#rezerwacja-sylvia" data-i="902">Αίτημα κράτησης</a><a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45336428" data-i="306">Διαθεσιμότητα · Sylvia’s Villa</a></div>
+        <div class="unit-actions"><a class="btn btn-primary" href="#rezerwacja-sylvia" data-i="902">Αίτημα κράτησης</a></div>
       </article>
       <article class="unit-card" id="christinas-villa" aria-labelledby="christinas-villa-title">
         <h3 id="christinas-villa-title" data-i="307">Christina’s Villa</h3>
@@ -511,7 +525,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
           <figure><a href="img/interior/kitchen-sink.webp"><img src="img/interior/m/kitchen-sink.webp" width="540" height="720" alt="Κοντινή άποψη της λευκής κουζίνας, του φούρνου και του παραθύρου πάνω από τον νεροχύτη" loading="lazy" decoding="async" data-i="322"></a><figcaption data-i="323">Κουζίνα και νεροχύτης</figcaption></figure>
         </div>
         <a class="villa-all" href="galeria-christina.html" data-i="905">Όλες οι φωτογραφίες (45)</a>
-        <div class="unit-actions"><a class="btn btn-primary" href="#rezerwacja-christina" data-i="903">Αίτημα κράτησης</a><a class="btn btn-ghost" href="https://www.airbnb.com/rooms/45480773" data-i="309">Διαθεσιμότητα · Christina’s Villa</a></div>
+        <div class="unit-actions"><a class="btn btn-primary" href="#rezerwacja-christina" data-i="903">Αίτημα κράτησης</a></div>
       </article>
     </div>
   </div>
@@ -726,12 +740,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 
 <section class="book" id="book">
   <div class="wrap">
-    <div>
-      <span data-i="197" class="eyebrow rv">ΔΙΑΘΕΣΙΜΟΤΗΤΑ ΣΤΟ AIRBNB</span>
-      <h2 data-i="198" class="rv d1">Επιλέξτε τη βίλα σας</h2>
-      <p data-i="199" class="rv d2" style="margin-top:18px;opacity:.85;max-width:44ch">Κάθε βίλα έχει τη δική της καταχώριση, φωτογραφίες και διαθεσιμότητα.</p>
-      <div class="booking-choices"><a class="btn btn-primary" href="https://www.airbnb.com/rooms/45336428" data-i="250">Sylvia’s Villa</a><a class="btn btn-primary" href="https://www.airbnb.com/rooms/45480773">Christina’s Villa</a></div>
-    </div>
+    <div id="sv-booking"><noscript><a href="mailto:fnikitaridis@gmail.com">fnikitaridis@gmail.com</a></noscript></div>
     <div class="card rv d1" id="accommodation-contact">
       <h3 data-i="204">Επικοινωνία</h3>
       <p data-i="205" class="sub">Στείλτε μήνυμα στον οικοδεσπότη στο WhatsApp για ερωτήσεις ή για να επιβεβαιώσετε τις φωτογραφίες της βίλας που σας ενδιαφέρει.</p>
@@ -742,7 +751,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
       </ul>
       <a data-i="223" class="btn btn-dark" href="https://wa.me/306909112806">Μήνυμα στο WhatsApp</a>
     </div>
-    <div id="sv-booking"></div>
   </div>
 </section>
 
@@ -762,7 +770,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 <footer>
   <div class="wrap">
     <div><a href="#top" class="logo" style="font-size:32px">Imerovigli Villas</a><p data-i="240" style="margin-top:12px;max-width:36ch">Δύο κυκλαδίτικες βίλες στην Ημεροβίγλι της Σαντορίνης.</p></div>
-    <div><h4 data-i="241">Επικοινωνία</h4><p><a href="mailto:fnikitaridis@gmail.com">fnikitaridis@gmail.com</a><br>Fotios · <a href="tel:+306909112806" dir="ltr">+30 690 911 2806</a><br>Asy · <a href="tel:+306987125275" dir="ltr">+30 698 712 5275</a><br><a href="https://wa.me/306909112806">WhatsApp</a><br><a data-i="242" href="https://www.airbnb.com/rooms/45336428">Sylvia’s Villa · Airbnb</a><br><a href="https://www.airbnb.com/rooms/45480773">Christina’s Villa · Airbnb</a></p></div>
+    <div><h4 data-i="241">Επικοινωνία</h4><p><a href="mailto:fnikitaridis@gmail.com">fnikitaridis@gmail.com</a><br>Fotios · <a href="tel:+306909112806" dir="ltr">+30 690 911 2806</a><br>Asy · <a href="tel:+306987125275" dir="ltr">+30 698 712 5275</a><br><a href="https://wa.me/306909112806">WhatsApp</a><br></p></div>
     <div><h4 data-i="243">Εξερευνήστε</h4><p><a data-i="244" href="#villa">Η βίλα</a><br><a data-i="245" href="#gallery">Συλλογή</a><br><a data-i="246" href="#reviews">Κριτικές</a><br><a data-i="247" href="#location">Τοποθεσία</a></p></div>
     <div class="legal"><span>Imerovigli, 847 00 Santorini, Greece</span><span data-i="248">Sylvia’s Villa: αρ. μητρώου 00002053066</span></div>
   </div>
@@ -837,8 +845,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 
 })();
 </script>
-<script src="availability.js"></script>
-<script src="rezerwacja.js"></script>
+<script src="rezerwacja.js?v=inquiry"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4523848c889b43f0b6788a8a883be0b7"}'></script>
 </body>
 </html>
