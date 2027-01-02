@@ -185,12 +185,17 @@
     status.hidden = true;
     result = null;
     try {
-      const response = await fetch('/api/inquiries', {
+      const options = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
         redirect: 'error'
-      });
+      };
+      let response = await fetch('/api/inquiries', options);
+      // Some networks still resolve the old static host during a DNS transition.
+      if ((response.status === 404 || response.status === 405) && location.hostname !== 'sylvias-villa.pages.dev') {
+        response = await fetch('https://sylvias-villa.pages.dev/api/inquiries', options);
+      }
       const reply = await response.json();
       if (!response.ok || reply.ok !== true) throw new Error('inquiry_not_accepted');
       result = 'success';

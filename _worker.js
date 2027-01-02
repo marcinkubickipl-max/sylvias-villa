@@ -1,5 +1,9 @@
 const villaCapacity = { sylvia: 4, christina: 5 };
 const languages = new Set(['el', 'en', 'fr', 'de', 'no', 'pl']);
+const approvedOrigins = new Set([
+  'https://christina-sylvia-villas-santorini.com',
+  'https://www.christina-sylvia-villas-santorini.com'
+]);
 const reply = (status, ok = false) => Response.json({ ok }, {
   status,
   headers: { 'cache-control': 'no-store' }
@@ -66,39 +70,55 @@ async function notifyHost(env, id, data) {
   }
 }
 
+async function acceptInquiry(request, env, context) {
+  if (request.method !== 'POST') return reply(405);
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415);
+  if (!env.INQUIRIES) return reply(503);
+
+  let data;
+  try {
+    data = await parseInquiry(request);
+  } catch (error) {
+    return reply(400);
+  }
+  if (!data) return reply(400);
+
+  const now = Date.now();
+  const id = crypto.randomUUID();
+  const cutoff = now - 3600000;
+  try {
+    const result = await env.INQUIRIES.prepare(
+      `INSERT INTO inquiries (id, created_at, villa, arrival, departure, guests, name, email, message, language)
+       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+       WHERE (SELECT COUNT(*) FROM inquiries WHERE created_at > ?) < 40
+         AND (SELECT COUNT(*) FROM inquiries WHERE email = ? AND created_at > ?) < 4`
+    ).bind(id, now, data.villa, data.arrival, data.departure, data.guests, data.name,
+      data.email.toLowerCase(), data.message, data.language, cutoff, data.email.toLowerCase(), cutoff).run();
+    if (result.meta.changes !== 1) return reply(429);
+    context.waitUntil(notifyHost(env, id, data));
+    return reply(200, true);
+  } catch (error) {
+    return reply(503);
+  }
+}
+
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
     if (url.pathname !== '/api/inquiries') return env.ASSETS.fetch(request);
-    if (request.method !== 'POST') return reply(405);
-    if (request.headers.get('origin') !== url.origin) return reply(403);
-    if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415);
-    if (!env.INQUIRIES) return reply(503);
+    const origin = request.headers.get('origin');
+    if (!origin && request.method !== 'POST') return reply(405);
+    if (origin !== url.origin && !approvedOrigins.has(origin)) return reply(403);
 
-    let data;
-    try {
-      data = await parseInquiry(request);
-    } catch (error) {
-      return reply(400);
-    }
-    if (!data) return reply(400);
-
-    const now = Date.now();
-    const id = crypto.randomUUID();
-    const cutoff = now - 3600000;
-    try {
-      const result = await env.INQUIRIES.prepare(
-        `INSERT INTO inquiries (id, created_at, villa, arrival, departure, guests, name, email, message, language)
-         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-         WHERE (SELECT COUNT(*) FROM inquiries WHERE created_at > ?) < 40
-           AND (SELECT COUNT(*) FROM inquiries WHERE email = ? AND created_at > ?) < 4`
-      ).bind(id, now, data.villa, data.arrival, data.departure, data.guests, data.name,
-        data.email.toLowerCase(), data.message, data.language, cutoff, data.email.toLowerCase(), cutoff).run();
-      if (result.meta.changes !== 1) return reply(429);
-      context.waitUntil(notifyHost(env, id, data));
-      return reply(200, true);
-    } catch (error) {
-      return reply(503);
-    }
+    const cors = {
+      'access-control-allow-origin': origin,
+      'access-control-allow-methods': 'POST',
+      'access-control-allow-headers': 'Content-Type',
+      'vary': 'Origin'
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const result = await acceptInquiry(request, env, context);
+    Object.entries(cors).forEach(([name, value]) => result.headers.set(name, value));
+    return result;
   }
 };
